@@ -155,6 +155,9 @@ dialog[open]{animation:dlg .35s cubic-bezier(.3,1.4,.5,1)}
 .boxes .sub{margin:4px 0 0;color:#d7ecdc}
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0 18px}
 .seg{display:inline-flex;gap:4px;padding:4px;border-radius:16px;background:#fffdf8;color:#2e2320}
+.seg button{display:inline-flex;align-items:center;gap:6px}.seg .globe{width:30px;height:32px;flex:none}
+.shake{animation:shake .9s ease-in-out}@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-18deg)}30%{transform:rotate(16deg)}45%{transform:rotate(-14deg)}60%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
+.dt .globe{width:64px;height:70px;flex:none}
 .seg button{border:0;background:none;border-radius:12px;padding:8px 16px;min-height:44px;font-size:16px}
 .seg button[aria-pressed=true]{background:var(--red);color:#fff}
 
@@ -181,7 +184,7 @@ dialog[open]{animation:dlg .35s cubic-bezier(.3,1.4,.5,1)}
     <h2>12 個盲盒</h2>
     <p class="sub">差不多兩三天才開一個。到了日期，盒子會開始晃，點它就能打開。</p>
     <div class="bar">
-      <div class="seg" role="group" aria-label="開法"><button id="mDate" aria-pressed="true">照日期開</button><button id="mAll" aria-pressed="false">一次全部打開</button></div>
+      <div class="seg" role="group" aria-label="開法"><button id="mDate" aria-pressed="true">照日期，一天一天過</button><button id="mAll" aria-pressed="false"><svg class="globe" viewBox="-30 -34 60 66" aria-hidden="true"><ellipse cx="0" cy="24" rx="20" ry="6" fill="#8a5424" stroke="#2e2320" stroke-width="2"/><rect x="-18" y="14" width="36" height="12" rx="3" fill="#a9773e" stroke="#2e2320" stroke-width="2"/><circle cy="-6" r="22" fill="#dff0fb" stroke="#2e2320" stroke-width="2.5"/><path d="M-12 8 L0 -12 L12 8Z" fill="#1f6b45" stroke="#2e2320" stroke-width="1.5"/><circle cx="-10" cy="-16" r="2" fill="#fff"/><circle cx="6" cy="-20" r="1.6" fill="#fff"/><circle cx="12" cy="-6" r="2" fill="#fff"/><circle cx="-14" cy="-2" r="1.5" fill="#fff"/><path d="M-8 -22 q4 -4 8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>搖一搖時光雪球</button></div>
       <p id="modeTxt"></p>
     </div>
     <div class="wall" id="wall"></div>
@@ -281,7 +284,7 @@ dialog::backdrop{background:rgba(40,28,20,.55)}
 @keyframes fly{0%{transform:translate(0,0)}30%{transform:translate(-20px,10px)}100%{transform:translate(900px,-700px)}}
 </style>
 <dialog id="dlg" aria-labelledby="dTitle"><div class="dt"><svg id="dIcon" viewBox="-60 -64 120 124" aria-hidden="true"></svg><div><div class="date" id="dDate"></div><h3 id="dTitle"></h3></div><button class="x" id="dx" aria-label="關閉">×</button></div><div class="db" id="dBody"></div></dialog>
-<dialog id="ask" class="confirm" aria-labelledby="aTitle"><div class="dt"><h3 id="aTitle">一次全部打開？</h3></div><div class="db"><p style="margin:0">盲盒和日記都會打開。任務還是要自己做，馴鹿才會回來。之後想改回照日期也可以。</p><div class="btns"><button class="go" id="aYes">對，全部打開</button><button class="btn2" id="aNo">還是慢慢來</button></div></div></dialog>
+<dialog id="ask" class="confirm" aria-labelledby="aTitle"><div class="dt"><svg class="globe" id="askGlobe" viewBox="-30 -34 60 66" aria-hidden="true"><ellipse cx="0" cy="24" rx="20" ry="6" fill="#8a5424" stroke="#2e2320" stroke-width="2"/><rect x="-18" y="14" width="36" height="12" rx="3" fill="#a9773e" stroke="#2e2320" stroke-width="2"/><circle cy="-6" r="22" fill="#dff0fb" stroke="#2e2320" stroke-width="2.5"/><path d="M-12 8 L0 -12 L12 8Z" fill="#1f6b45" stroke="#2e2320" stroke-width="1.5"/><circle cx="-10" cy="-16" r="2" fill="#fff"/><circle cx="6" cy="-20" r="1.6" fill="#fff"/><circle cx="12" cy="-6" r="2" fill="#fff"/><circle cx="-14" cy="-2" r="1.5" fill="#fff"/><path d="M-8 -22 q4 -4 8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><div><div class="date">總部發給台北分會的道具</div><h3 id="aTitle">要搖時光雪球嗎？</h3></div></div><div class="db"><p style="margin:0">出發前，總部塞了一顆時光雪球給聖誕老公公：「搖一搖，日子就會快轉。非必要不要用。」<br><br>搖下去，12 個盲盒會一起打開，日記也會一口氣寫到尾牙。不過馴鹿不會跟著時間跑回來，牠們的任務還是要你一隻一隻去完成。想讓時間恢復正常，隨時可以把雪球放回去。</p><div class="btns"><button class="go" id="aYes">搖下去！</button><button class="btn2" id="aNo">先不要，慢慢來</button></div></div></dialog>
 
 <script>
 {
@@ -322,7 +325,7 @@ const BOX=[
 ];
 /* ========= 30 天日記（每天自動多一頁） ========= */
 const DI=[
-['雪橇掉下來了','送完最後一份禮物，雪橇在政大上空晃了一下，就降落在河堤邊。八隻馴鹿嚇得四散。1/23 是總部的大尾牙，各分會都要到，我得在那之前找齊牠們。今天的盲盒是我的第一課。',{ev:'udn'}],
+['雪橇掉下來了','送完最後一份禮物，雪橇在政大上空晃了一下，就降落在河堤邊。八隻馴鹿嚇得四散。1/23 是總部的大尾牙，各分會都要到，我得在那之前找齊牠們。口袋裡還有一顆總部發的時光雪球，說是搖一搖日子就會快轉，但非必要不要用。今天的盲盒是我的第一課。',{ev:'udn'}],
 ['找到 Dear 了','早上下著小雨，我沿著風雨走廊往上走，看到一隻圍著紅圍巾的馴鹿縮在走廊裡看雨。「Dear！」牠是第一隻回來的。這條走廊有屋頂，下雨天也能從山下一路走到半山腰。',{found:'Dear'}],
 ['Dear 想跟你說','聖誕節剛過，學期也結束了。今天不用做任何事，好好睡一覺。',{warm:1,yt:1}],
 ['寒假第一天','Daar 說總部的冬天很長，想帶一本書回去。今天的盲盒在等你。',{ev:'udn'}],
@@ -426,7 +429,7 @@ function drawWall(){
     const inner=b.deer?`<svg class="in" viewBox="-56 -62 112 116">${deerSVG(DEER.find(x=>x.n===b.deer).acc,true)}</svg>`:b.k==='fin'?`<svg class="in" viewBox="-80 -86 160 170">${santaSVG()}</svg>`:`<svg class="in" viewBox="-44 -50 88 86">${giftSVG(h)}</svg>`;
     return`<button class="bx ${SIZE[k]}${lk?' lock':op?' open':' ready'}${dn?' done':''}${bonus?' bonus':''}" data-k="${k}" style="--r:${(k%2?3:-4)}deg" aria-label="第 ${k+1} 個盲盒，${lab}">${boxArt(h,op)}${op?inner:`<span class="num">${bonus?'番外':k+1}</span>`}<span class="lab">${lab}</span></button>`}).join('');
   document.getElementById('mDate').setAttribute('aria-pressed',S.mode==='date');document.getElementById('mAll').setAttribute('aria-pressed',S.mode==='all');
-  document.getElementById('modeTxt').textContent=S.mode==='all'?'全部打開了，想先看哪個都可以。':(t<0?'12/25 開第一個盒子。':'還沒到日期的盒子會鎖著，想一次看完也可以切換。');
+  document.getElementById('modeTxt').textContent=S.mode==='all'?'時光雪球搖過了，日子快轉到尾牙，盲盒全部打開。想恢復一天一天過，就按左邊。':(t<0?'12/25 開第一個盒子。':'還沒到日期的盒子會鎖著。等不及的話，可以搖一搖聖誕老公公的時光雪球。');
 }
 document.getElementById('wall').addEventListener('click',e=>{const b=e.target.closest('.bx');if(!b)return;const k=+b.dataset.k;if(!can(BOX[k].d)){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');sfx('lock');return}b.classList.add('pop');sfx('open');setTimeout(()=>open(k),380)});
 
@@ -524,7 +527,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const ask=document.getElementById('ask');
 document.getElementById('mDate').onclick=()=>{S.mode='date';save();all()};
 document.getElementById('mAll').onclick=()=>{if(S.mode!=='all')ask.showModal()};
-document.getElementById('aYes').onclick=()=>{S.mode='all';save();ask.close();all()};
+document.getElementById('aYes').onclick=()=>{const g=document.getElementById('askGlobe');g.classList.remove('shake');void g.getBBox();g.classList.add('shake');setTimeout(()=>{S.mode='all';save();ask.close();all();confetti(40);document.getElementById('boxes').scrollIntoView({behavior:'smooth'})},900)};
 document.getElementById('aNo').onclick=()=>ask.close();
 
 /* ========= 紙片 ========= */
