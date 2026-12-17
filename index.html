@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聖誕老公公回不了家｜政大圖書館寒假任務</title>
+<meta name="claude:search" content="政大圖書館的寒假互動遊戲：聖誕老公公送完禮物降落在政大，八隻馴鹿走散了。12 個手繪數字盲盒從 12/25 開到 1/23，用圖書館資料庫的 AI 功能幫每隻馴鹿找一樣紀念品；其他日子是自動更新的聖誕老公公日記。牛皮紙和色鉛筆的手繪風，有飄雪和會晃的盲盒，像聖誕倒數月曆。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 手繪聖誕卡：聖誕紅、松綠、金色、雪白，色鉛筆線條和手寫字。 */
+:root{color-scheme:light dark;
+--kraft:light-dark(#fbf6ee,#1b1713);--kraft2:light-dark(#f3e9d6,#241e18);--paper:light-dark(#fffdf8,#2b241d);--ink:light-dark(#2e2320,#f3ebdf);--mute:light-dark(#6f5f55,#c2b4a4);
+--berry:light-dark(#c62b2f,#ff7b70);--fir:light-dark(#1f6b45,#7fd6a3);--sky:light-dark(#5f95bd,#8ec0e4);--mus:light-dark(#c8901a,#f2c063);--line:light-dark(#2e2320,#f0e4d2);
+--red:#c62b2f;--green:#1f5e3d;--gold:#e2b33c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--kraft);color:var(--ink);font:17px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,.hw{font-family:"Iansui","Noto Sans TC",sans-serif;font-weight:400;line-height:1.25;margin:0}
+a{color:var(--berry)}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px dashed var(--berry);outline-offset:4px}
+.wrap{max-width:1100px;margin:auto;padding:0 max(4vw,16px)}
+[data-sk]{position:relative}.frame{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);pointer-events:none;overflow:visible}
+
+.snowf{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.snowf i{position:absolute;top:-10px;width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.85;animation:sf var(--t) linear var(--dl) infinite}
+@keyframes sf{to{transform:translate(var(--dx),110vh)}}
+.hero,.mapsec,.boxes{position:relative}.hero .wrap,.mapsec .wrap,.boxes .wrap{position:relative}
+.bob{animation:bob 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
+.poster svg.face{animation:bob 3.4s ease-in-out infinite}
+.bx.pop{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12) rotate(-3deg)}100%{transform:scale(1)}}
+.bx.open .in{animation:rise .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes rise{from{transform:translate(-50%,0) scale(.3);opacity:0}}
+dialog[open]{animation:dlg .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes dlg{from{transform:translateY(30px) rotate(-2deg);opacity:0}}
+.aibar{background:#fffdf8;color:#2e2320;font-size:15px;line-height:1.6;padding:9px 0;border-bottom:3px dashed #c62b2f}
+.aibar b{font-family:"Iansui",sans-serif;font-weight:400;color:#c62b2f;margin-right:10px;font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="pen" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+<pattern id="hB" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="7" height="7" fill="#e0574f"/><path d="M0 0V7" stroke="#a81f24" stroke-width="3" opacity=".55"/></pattern>
+<pattern id="hF" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><rect width="7" height="7" fill="#3f8a5c"/><path d="M0 0V7" stroke="#1d5a38" stroke-width="3" opacity=".55"/></pattern>
+<pattern id="hS" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="7" height="7" fill="#b9d6ec"/><path d="M0 0V7" stroke="#5f95bd" stroke-width="3" opacity=".55"/></pattern>
+<pattern id="hC" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#fffaf2"/><rect width="8" height="16" fill="#d8353a"/></pattern>
+<pattern id="hM" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="7" height="7" fill="#f2cc5a"/><path d="M0 0V7" stroke="#c8901a" stroke-width="3" opacity=".55"/></pattern>
+<pattern id="hT" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="8" height="8" fill="#dcb98c"/><path d="M0 0V8" stroke="#a9773e" stroke-width="3" opacity=".5"/></pattern>
+<pattern id="hG" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><rect width="9" height="9" fill="#c9dcae"/><path d="M0 0V9" stroke="#86a668" stroke-width="2.5" opacity=".45"/></pattern>
+</defs></svg>
+
+<style>
+.hero{padding:26px 0 36px;background:var(--red);color:#fff8ef}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 12px 0,var(--red) 11px,transparent 12px) 0 0/24px 18px repeat-x}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr}.poster{display:none}}
+.hero .k{color:#ffd978;font-size:16px}
+.hero h1{font-size:clamp(36px,6vw,56px);margin:4px 0 10px}
+.hero h1 span{color:#ffd978}
+.hero p{font-size:clamp(17px,2.2vw,19px);margin:0 0 20px;max-width:30em}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#3a2400;border:0;border-radius:14px 18px 12px 16px;padding:12px 26px;font-size:19px;font-family:"Iansui",sans-serif;min-height:50px;text-decoration:none}
+
+.poster{background:#fffdf8;color:#2e2320;border-radius:6px;padding:16px 18px 14px;transform:rotate(2.5deg);max-width:340px;justify-self:center;position:relative}
+.poster .tape{position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(215,155,46,.55);transform:rotate(-4deg)}
+.poster h2{font-size:36px;color:#c62b2f;text-align:center;letter-spacing:.3em}
+.poster svg.face{display:block;width:110px;margin:4px auto;filter:url(#pen)}
+.poster dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:15.5px}
+.poster dt{font-family:"Iansui",sans-serif;color:#1f6b45}.poster dd{margin:0}
+</style>
+<div class="aibar" role="note"><div class="wrap"><b>AI 使用說明</b>本遊戲由館員發想主軸，與 Claude Opus 5.5 持續討論與修改，並由 Claude 完成遊戲網頁製作。</div></div>
+<header class="hero"><div class="snowf" data-n="26"></div>
+  <div class="wrap">
+    <div>
+      <div class="k hw">政大圖書館・12/25 到 1/23 的寒假任務・1/22 尾牙前夕截止</div>
+      <h1>聖誕老公公<br><span>回不了家了</span></h1>
+      <p>12/24 深夜，他送完最後一份禮物，雪橇降落在政大河堤，八隻馴鹿嚇得四散。他是聖誕老公公台北分會的成員，1/23 是全世界各分會的聖誕老公公都要出席的大尾牙，他得在尾牙前夕找齊馴鹿，才能準時飛回總部。他只會說 Ho ho ho，也不會用圖書館，請你幫他。</p>
+      <a class="cta" href="#map">去找馴鹿 ↓</a>
+      <p id="soon" style="margin:16px 0 0;font-size:16px"></p>
+    </div>
+    <div class="poster" data-sk="2" aria-label="協尋海報">
+      <span class="tape"></span>
+      <h2>協尋</h2>
+      <svg class="face" viewBox="-80 -86 160 170" id="posterSanta" aria-hidden="true"></svg>
+      <dl><dt>姓名</dt><dd>聖誕老公公（台北分會）</dd><dt>特徵</dt><dd>紅衣服、白鬍子，只會說 Ho ho ho</dd><dt>最後出現</dt><dd>政大河堤，旁邊有一台雪橇</dd><dt>期限</dt><dd>1/22 尾牙前夕前找回 8 隻馴鹿，1/23 飛回總部吃尾牙</dd></dl>
+    </div>
+  </div>
+</header>
+
+<style>
+.mapsec{background:var(--kraft2);padding:30px 0 30px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:10px}
+@media(max-width:900px){.mgrid{grid-template-columns:1fr}}
+.panel h3{font-size:22px;margin:0 0 8px}
+.panel .stat{margin:0 0 12px}
+.mapsec h2{font-size:clamp(28px,4.2vw,38px)}
+.mapsec .sub{color:var(--mute);margin:4px 0 0}
+.mscroll{overflow-x:auto;margin-top:10px;scrollbar-width:thin}
+.map{width:100%;min-width:760px;height:auto;display:block}
+.map .lb{font:22px "Iansui",sans-serif;fill:var(--ink)}
+.map .dp{cursor:pointer}
+.stat{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px;font-size:16.5px}
+.stat b{font-family:"Iansui",sans-serif;font-weight:400;font-size:26px;color:var(--berry)}
+</style>
+<section class="mapsec" id="map"><div class="snowf" data-n="18"></div>
+  <div class="wrap">
+    <h2>政大尋鹿地圖</h2>
+    <p class="sub">聖誕老公公每天會往回總部的路走一點。點馴鹿可以看牠在哪個盲盒裡，日記每天自動多一頁。<span id="swipe"></span></p>
+    <div class="mgrid"><div><div class="mscroll"><svg class="map" id="mapsvg" viewBox="0 0 1000 600" role="img" aria-label="手繪的政大與文山區地圖，標出馴鹿的位置和聖誕老公公的回家路線">
+      <g filter="url(#pen)">
+      <path d="M0 250 C 150 170 300 210 420 150 S 640 60 760 130 S 920 120 1000 90 L1000 330 C 800 330 600 380 420 360 S 120 380 0 400Z" fill="url(#hG)" opacity=".9"/>
+      <path d="M560 0 C 640 90 760 60 1000 30 L1000 0Z" fill="url(#hF)" opacity=".8"/>
+      <path d="M640 40 q 20 -14 40 0 q 20 -14 40 0 M 660 70 q 20 -14 40 0 q 20 -14 40 0 M 760 60 q 20 -14 40 0 q 20 -14 40 0 M 780 90 q 20 -14 40 0 q 20 -14 40 0" fill="none" stroke="#4d7a5c" stroke-width="5" stroke-linecap="round"/>
+      <g transform="translate(520 150)"><path d="M-34 0 L0 -26 L34 0Z" fill="url(#hB)" stroke="#3a2e27" stroke-width="2.5"/><rect x="-26" y="0" width="52" height="26" fill="url(#hM)" stroke="#3a2e27" stroke-width="2.5"/></g>
+      <path d="M-20 548 C 160 520 320 580 520 540 S 820 500 1020 560" fill="none" stroke="url(#hS)" stroke-width="38" stroke-linecap="round"/>
+      <g transform="translate(330 445)"><rect x="-64" y="-34" width="128" height="62" rx="4" fill="url(#hT)" stroke="#3a2e27" stroke-width="2.5"/><rect x="-46" y="-20" width="18" height="16" fill="#fbf5ea" stroke="#3a2e27" stroke-width="2"/><rect x="-12" y="-20" width="18" height="16" fill="#fbf5ea" stroke="#3a2e27" stroke-width="2"/><rect x="22" y="-20" width="18" height="16" fill="#fbf5ea" stroke="#3a2e27" stroke-width="2"/></g>
+      <g transform="translate(150 420)"><path d="M-70 24 L-70 -20 Q 0 -60 70 -20 L70 24Z" fill="url(#hT)" stroke="#3a2e27" stroke-width="2.5"/><path d="M-50 -8 Q 0 -38 50 -8" fill="none" stroke="#5f95bd" stroke-width="8"/></g>
+      <path d="M380 410 C 420 380 430 340 470 310" fill="none" stroke="#a9773e" stroke-width="9" stroke-dasharray="14 8" stroke-linecap="round"/>
+      </g>
+      <path id="route" d="M150 400 C 110 440 60 470 70 510 S 220 520 300 470 S 410 380 470 310 S 560 230 600 210 S 700 140 760 90 S 880 40 960 20" fill="none" style="stroke:var(--berry)" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+      <text class="lb" x="40" y="590">醉夢溪・河堤</text><text class="lb" x="300" y="500">總圖</text><text class="lb" x="96" y="478">達賢圖書館</text><text class="lb" x="430" y="404">風雨走廊</text><text class="lb" x="500" y="296">半山腰</text><text class="lb" x="290" y="196">指南山</text><text class="lb" x="476" y="196">指南宮</text><text class="lb" x="690" y="130">貓空茶園</text><text class="lb" x="6" y="476">校門口</text><text class="lb" x="860" y="66">飛回總部 ↗</text>
+      <g id="sleigh" transform="translate(205 530)" filter="url(#pen)"></g>
+      <g id="deers"></g>
+      <g id="santa" filter="url(#pen)"></g>
+    </svg></div>
+    <div class="deck" id="deck"></div></div>
+    <div class="panel"><div class="stat"><span id="cd" style="color:var(--berry)"></span><span>已找回 <b id="nFound">0</b> / 8 隻馴鹿</span><span>已開 <b id="nOpen">0</b> / 12 個盲盒</span></div><h3>聖誕老公公的日記</h3><div class="nb" id="nb"></div><p style="margin:14px 0 0;font-size:15.5px">想看更完整的政大？<a href="https://archives-anniversary-98.lib.nccu.edu.tw/" target="_blank" rel="noopener">逛逛政大百年校慶互動地圖，寫下你的政大回憶 ↗</a></p></div></div>
+  </div>
+</section>
+
+<style>
+
+.diary h2{font-size:clamp(28px,4.2vw,38px)}
+.diary .sub{color:var(--mute);margin:4px 0 16px}
+.nb{background:var(--paper);border-radius:4px;padding:14px 16px 16px 46px;background-image:repeating-linear-gradient(transparent 0 35px,light-dark(rgba(95,149,189,.25),rgba(142,192,228,.18)) 35px 36px);position:relative}
+.nb::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:2px;background:light-dark(rgba(185,69,76,.45),rgba(240,138,143,.4))}
+.en{padding:10px 0 14px;border-bottom:2px dashed light-dark(rgba(58,46,39,.18),rgba(241,231,216,.15))}
+.en:last-child{border-bottom:0}
+.en .d{font-family:"Iansui",sans-serif;font-size:19px;color:var(--berry)}
+.en .d small{color:var(--mute);font-size:15px;margin-left:8px}
+.en h3{font-size:22px;margin:2px 0 4px}
+.en p{margin:0}
+.en .warm{font-family:"Iansui",sans-serif;font-size:21px}
+.en a.mini{display:inline-block;margin-top:6px;font-size:15.5px}
+.en .tagbox{display:inline-block;margin-top:6px;font-size:14.5px;background:light-dark(#f4d48e,#5a4520);border-radius:8px;padding:1px 10px}
+.more{margin-top:14px;border:0;background:none;color:var(--fir);font-family:"Iansui",sans-serif;font-size:18px;min-height:44px;text-decoration:underline}
+.future{color:var(--mute);font-size:15.5px;margin-top:10px}
+</style>
+
+<style>
+.boxes{background:var(--green);color:#fff8ef;padding:44px 0 44px}
+.boxes h2{font-size:clamp(30px,4.6vw,42px)}
+.boxes .sub{margin:4px 0 0;color:#d7ecdc}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0 18px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:16px;background:#fffdf8;color:#2e2320}
+.seg button{border:0;background:none;border-radius:12px;padding:8px 16px;min-height:44px;font-size:16px}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+
+.bar p{margin:0;flex:1 1 260px;color:#d7ecdc;font-size:15.5px}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:122px;grid-auto-flow:dense;gap:16px}
+@media(max-width:820px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}}
+.bx{border:0;background:none;padding:0;position:relative;text-align:center}
+.bx.w2{grid-column:span 2}.bx.h2{grid-row:span 2}
+.bx svg.art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:url(#pen)}
+.bx .num{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) rotate(var(--r,-4deg));font-family:"Iansui",sans-serif;font-size:clamp(36px,5vw,52px);line-height:1;color:#c62b2f;background:#fffdf8;border-radius:50%;width:1.55em;height:1.55em;display:grid;place-items:center;box-shadow:0 0 0 3px #2e2320}
+.bx.h2 .num,.bx.w2 .num{font-size:clamp(56px,9vw,84px)}
+.bx .lab{position:absolute;left:0;right:0;bottom:-8px;font-size:14px;color:#2e2320;font-family:"Iansui",sans-serif;background:#fffdf8;border-radius:8px;width:max-content;max-width:100%;margin:auto;padding:0 6px}
+.bx.lock{cursor:not-allowed}.bx.lock svg.art{opacity:.8;filter:url(#pen) grayscale(.25)}.bx.lock .num{opacity:.75;color:#6f5f55}
+.bx.ready{animation:wig 2.6s ease-in-out infinite}
+@keyframes wig{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-3deg)}88%{transform:rotate(3deg)}92%{transform:rotate(-2deg)}96%{transform:rotate(1deg)}}
+.bx.open .num{display:none}
+.bx .in{position:absolute;left:50%;top:42%;height:52%;width:auto;aspect-ratio:1/1;transform:translate(-50%,-50%);filter:url(#pen)}
+.bx.done::after{content:"✓";position:absolute;right:4px;top:4px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#3a2400;display:grid;place-items:center;font-weight:700}
+.bx.bonus .num{font-size:clamp(26px,4vw,34px);width:3.4em;height:1.7em;border-radius:14px}
+</style>
+<section class="boxes" id="boxes"><div class="snowf" data-n="22"></div>
+  <div class="wrap">
+    <h2>12 個盲盒</h2>
+    <p class="sub">差不多兩三天才開一個。到了日期，盒子會開始晃，點它就能打開。</p>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="開法"><button id="mDate" aria-pressed="true">照日期開</button><button id="mAll" aria-pressed="false">一次全部打開</button></div>
+      <p id="modeTxt"></p>
+    </div>
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+
+<style>
+.board{background:var(--kraft);padding:32px 0 30px}
+.board h2{font-size:clamp(28px,4.2vw,38px)}
+.board .sub{color:var(--mute);margin:4px 0 18px}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px 16px;padding-top:10px}
+.pin{position:relative;background:var(--paper);padding:18px 16px 14px;border-radius:4px;transform:rotate(var(--rot));box-shadow:0 6px 14px rgba(46,35,32,.12)}
+.pin .tack{position:absolute;top:-10px;left:50%;width:24px;height:24px;margin-left:-12px}
+.pin h3{font-size:17px;margin:6px 0 2px}
+.pin .who{font-size:13px;color:var(--mute)}
+.pin p{margin:6px 0 10px;font-size:14px;line-height:1.6}
+.pin .go{font-size:14px;min-height:40px;padding:7px 14px}.pin .mini{font-size:13.5px}
+.pin .due{font-size:14px}
+.due{display:inline-block;font-family:"Iansui",sans-serif;font-size:16px;border-radius:8px;padding:2px 10px;background:var(--gold);color:#3a2400}
+.due.hot{background:var(--red);color:#fff;animation:blink 1.6s ease-in-out infinite}
+.due.over{background:#d9cfc3;color:#6f5f55}
+.due.vpn{background:light-dark(#dbe9f5,#24394b);color:var(--ink)}
+@keyframes blink{50%{transform:scale(1.06)}}
+</style>
+<section class="board" id="board-sec">
+  <div class="wrap">
+    <h2>活動布告欄</h2>
+    <p class="sub">聖誕老公公在政大順手收集的活動，每一個也都藏在這個月的盲盒或日記裡。<b style="color:var(--berry)">標紅色的快截止了</b>，日期以各活動網頁公告為準。</p>
+    <div class="pins" id="board"></div>
+  </div>
+</section>
+
+<style>
+.roster{padding:22px 0 26px}
+.roster h2{font-size:clamp(26px,4vw,34px)}
+.roster .sub{color:var(--mute);margin:4px 0 16px}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:12px}
+.dc{background:var(--paper);border-radius:6px;padding:8px 6px;text-align:center;cursor:pointer;border:0;font:inherit;color:inherit}
+.dc:nth-child(odd){transform:rotate(-2deg)}.dc:nth-child(even){transform:rotate(2deg)}
+.dc svg{width:54px;height:54px;display:block;margin:0 auto;filter:url(#pen)}
+.dc b{font-family:"Iansui",sans-serif;font-weight:400;font-size:18px;display:block;line-height:1.2}
+.dc .p{font-size:14.5px;color:var(--mute);line-height:1.55}
+.dc .tg{display:inline-block;margin-top:2px;font-size:12.5px;border-radius:8px;padding:1px 10px;background:light-dark(#b9d6ec,#2b4357)}
+.dc.miss b{color:var(--mute)}
+.stamps{margin-top:30px}.stamps h3{font-size:24px}
+.srow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:10px}
+.sp{border:2px dashed var(--mute);border-radius:50% 46% 52% 48%;padding:14px 8px;text-align:center;font-size:14.5px;color:var(--mute)}
+.sp b{display:block;font-family:"Iansui",sans-serif;font-weight:400;font-size:19px}
+.sp.on{border:3px solid var(--berry);color:var(--berry);transform:rotate(-4deg)}
+footer{background:var(--green);padding:26px 0 34px;font-size:15px;color:#d7ecdc}
+footer b{color:#fff;font-family:"Iansui",sans-serif;font-weight:400;font-size:18px}
+footer .wrap{display:grid;gap:4px}
+.pv{background:#2b2b2b;color:#fff;padding:10px 0;font-size:15px;position:sticky;bottom:0;z-index:30}
+.pv .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pv input[type=range]{flex:1 1 220px;accent-color:#f08a8f}
+.pv button{background:#fff;color:#222;border:0;border-radius:8px;padding:6px 12px;min-height:40px}
+</style>
+
+<footer><div class="wrap"><b>國立政治大學圖書館 推廣諮詢組</b><div>資料庫在校外使用，要先用政大帳號登入校外連線。卡住了隨時來問我們。</div><div>本遊戲由館員發想主軸，與 Claude Opus 5.5 持續討論與修改，並由 Claude 完成遊戲網頁製作。</div><div>玩完了嗎？<a href="https://forms.gle/LRDY2aqKLg6RMw7a6" target="_blank" rel="noopener" style="color:#ffd978">填寫回饋表單</a>（沒有抽獎，只想聽聽你的想法）</div></div></footer>
+<div class="pv" id="pv" hidden><div class="wrap"><b>館員預覽</b><span id="pvd"></span><input type="range" id="pvr" min="-2" max="38" value="0" aria-label="模擬日期"><button id="pvx">清除我的紀錄</button></div></div>
+
+<style>
+dialog{border:0;border-radius:6px;padding:0;width:min(600px,calc(100vw - 20px));max-height:calc(100dvh - 30px);background:var(--paper);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(40,28,20,.55)}
+.dt{padding:20px 22px 10px;position:relative;display:flex;gap:14px;align-items:center;border-bottom:2px dashed light-dark(rgba(58,46,39,.25),rgba(241,231,216,.2))}
+.dt svg{width:76px;height:76px;flex:none;filter:url(#pen)}
+.dt .date{font-family:"Iansui",sans-serif;font-size:17px;color:var(--berry)}
+.dt h3{font-size:clamp(24px,5vw,30px)}
+.dt .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;font-size:22px;line-height:1}
+.db{padding:16px 22px 22px}
+.db>p{margin:0 0 12px}
+.story{font-size:17.5px;margin:0 0 14px}
+.story i{font-style:normal;color:var(--berry);font-weight:700}
+.step{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+.step .n{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--berry);color:var(--berry);display:grid;place-items:center;font-family:"Iansui",sans-serif;font-size:19px}
+.step>div{flex:1}.step p{margin:0 0 6px}
+.go{display:inline-flex;align-items:center;gap:6px;background:var(--berry);color:#fff;text-decoration:none;border-radius:12px 16px 10px 14px;padding:10px 18px;min-height:46px;border:0;font-weight:700}
+:root[data-theme=dark] .go{color:#2a1414}
+.go.alt{background:none;color:var(--fir);box-shadow:inset 0 0 0 2.5px var(--fir)}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opt{text-align:left;border:2px solid var(--mute);background:none;border-radius:10px;padding:10px 14px;min-height:46px}
+.opt.ok{border-color:var(--fir);background:light-dark(#dcebdf,#21372a)}.opt.no{border-color:var(--berry);background:light-dark(#f6dfdf,#3d2323)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{border:2px solid var(--mute);background:none;border-radius:999px;padding:6px 14px;min-height:40px}.chip[aria-pressed=true]{background:var(--fir);border-color:var(--fir);color:#fff}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:#4d7a5c}
+.fb{border-radius:10px;padding:10px 14px;margin-top:8px;font-size:16px}.fb:empty{display:none}
+.fb.ok{background:light-dark(#dcebdf,#21372a)}.fb.no{background:light-dark(#f6dfdf,#3d2323)}
+.note{font-size:14.5px;color:var(--mute);border-top:2px dashed light-dark(rgba(58,46,39,.2),rgba(241,231,216,.15));margin-top:16px;padding-top:12px}
+.sample{font-size:13.5px;color:var(--mus)}
+.bag{margin:4px 0 8px;padding-left:1.2em}.bag li{margin:3px 0}
+.namebox{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.namebox input{flex:1 1 180px;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--mute);background:var(--kraft);color:var(--ink);min-height:46px}
+.confirm .db{display:grid;gap:14px}.confirm .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn2{border:2px solid var(--mute);background:none;border-radius:12px;padding:10px 18px;min-height:46px}
+.fly{animation:fly 3.2s ease-in forwards}
+@keyframes fly{0%{transform:translate(0,0)}30%{transform:translate(-20px,10px)}100%{transform:translate(900px,-700px)}}
+</style>
+<dialog id="dlg" aria-labelledby="dTitle"><div class="dt"><svg id="dIcon" viewBox="-60 -64 120 124" aria-hidden="true"></svg><div><div class="date" id="dDate"></div><h3 id="dTitle"></h3></div><button class="x" id="dx" aria-label="關閉">×</button></div><div class="db" id="dBody"></div></dialog>
+<dialog id="ask" class="confirm" aria-labelledby="aTitle"><div class="dt"><h3 id="aTitle">一次全部打開？</h3></div><div class="db"><p style="margin:0">盲盒和日記都會打開。任務還是要自己做，馴鹿才會回來。之後想改回照日期也可以。</p><div class="btns"><button class="go" id="aYes">對，全部打開</button><button class="btn2" id="aNo">還是慢慢來</button></div></div></dialog>
+
+<script>
+{
+/* ========= 網址設定（待補的換成真的） ========= */
+const DR='https://www.lib.nccu.edu.tw/var/file/0/1000/img/117/infoliteracy.html';
+const DBQ='https://nccu.primo.exlibrisgroup.com/discovery/dbsearch?vid=886NCCU_INST:886NCCU_INST&lang=zh-tw';
+const PRIMO='https://nccu.primo.exlibrisgroup.com/discovery/search?vid=886NCCU_INST:886NCCU_INST&lang=zh-tw';
+const PH='#';
+const PICK={udn:'https://nccu.primo.exlibrisgroup.com/permalink/886NCCU_INST/1sca1pf/alma991021166899305721',giloo:'https://nccu.primo.exlibrisgroup.com/permalink/886NCCU_INST/1sca1pf/alma991021284487305721',gtag:'https://nccu.primo.exlibrisgroup.com/permalink/886NCCU_INST/1sca1pf/alma991021284487305721',gedu:'https://giloo.ist/education'};
+
+/* ========= 馴鹿 ========= */
+const DEER=[
+ {n:'Dear',say:'親愛的',p:'最暖的一隻，下雨天只想窩著。',where:'風雨走廊',db:'暖心日',x:405,y:372,acc:'scarf'},
+ {n:'Daar',say:'荷蘭文「那裡」',p:'最會認路，開口就是「在那裡！」',where:'校門口',db:'Primo 整合查詢',x:40,y:520,acc:'flag'},
+ {n:'Deer',say:'標準拼法',p:'最正經，愛讀論文。',where:'達賢圖書館',db:'Web of Science',x:225,y:372,acc:'glasses'},
+ {n:'Dyr',say:'北歐語「貴」',p:'精打細算，凡事先看數字。',where:'河堤',db:'Statista',x:460,y:478,acc:'coin'},
+ {n:'Ideer',say:'idea + deer',p:'點子最多，愛看廣告。',where:'半山腰',db:'WARC',x:560,y:262,acc:'bulb'},
+ {n:'Diar',say:'像 diary',p:'愛讀老日記和舊文獻。',where:'貓空茶園',db:'臺鵠 TAIHU',x:880,y:170,acc:'book'},
+ {n:'Dier',say:'荷蘭文「動物」',p:'一板一眼，凡事都要比較看看。',where:'總圖',db:'Lumen',x:330,y:385,acc:'bow'},
+ {n:'Dare',say:'敢',p:'什麼都敢試，最愛跨界。',where:'指南山',db:'Scopus',x:370,y:230,acc:'star'}
+];
+
+/* ========= 12 個盲盒（d = 距 12/25 的天數） ========= */
+const BOX=[
+{d:0,k:'gift',title:'聖誕老公公的第一課',story:'第一站是達賢圖書館。雪橇卡在河堤的草地上，聖誕老公公走進達賢想查「雪橇怎麼修」，才發現在外面連不上政大的電子書。<i>先學會校外連線</i>，接下來的盲盒才打得開。',text:'寒假在家也能看政大的電子書和資料庫。',btn:'看 ebook達人速成班',url:'https://www.lib.nccu.edu.tw/var/file/0/1000/img/117/ebook.html',extra:[['VPN 連線設定教學','https://net.nccu.edu.tw/nccuvpn/']],note:'在校外看電子書和資料庫，可以先照 VPN 教學設定好政大的校外連線。'},
+{d:3,k:'quest',deer:'Daar',title:'Daar 想帶一本書回家',story:'Daar 每天跟著校巴上山下山，政大的每條路牠都記得。牠說總部的冬天很長，想帶一本書回去看。你可以幫牠挑一本嗎？',learn:['先看 3-1：把想找的東西拆成關鍵字',DR+'#ch3-1'],db:['Primo 整合查詢',PRIMO],dbnote:'',ask:'在整合查詢網頁的左上角找到「研究助理」，用提問的方式找圖書館的實體和線上資源，例如：「有沒有和聖誕節有關的小說？」再點研究助理回答裡的「檢視相關結果」，找到更多資料，挑一本你也想讀的書。',tip:'研究助理要先用政大帳號登入。它的 AI 摘要內容可能有誤，只是幫你找到更多資源，不一定是最好的資源，挑書時還是看看書本身的介紹。',bring:{q:'你幫 Daar 挑了哪一本書？',ph:'書名'}},
+{d:6,k:'gift',title:'跨年夜：五本書的願望',story:'跨年夜，聖誕老公公想挑五本外文書帶回總部，當作給大家的新年禮物。剛好有一個電子書閱讀節，挑五本書就能參加。',text:'IGP 電子書閱讀節：有 3,958 本國際出版社電子書可以免費讀。在試用專區挑 5 本不同的書，複製書目資訊、送出表單就算參加。TAEBDC 成員館師生都能參加。',btn:'看 IGP 電子書閱讀節',url:'https://www.igroup.com.tw/igp-reading-festival-2026/',extra:[['看更多試用資源：ebook達人速成班','https://www.lib.nccu.edu.tw/var/file/0/1000/img/117/ebook.html']],extraNote:'打開 ebook達人速成班後，點上方的第三個分頁「3 常用電子書平台一覽與聯盟試用」，就能看到其他正在開放試用的電子書平台。',due:'2027-01-31',dueTxt:'1/31 23:59 截止',note:'試用專區只能在校園網路開啟，在家要先設定校外連線。'},
+{d:8,k:'quest',deer:'Deer',title:'Deer 的好奇心',story:'Deer 在達賢圖書館找到一個靠窗的好位子，腦袋裡全是關於人的問題：人為什麼喜歡送禮物？收到不喜歡的禮物，為什麼還是會說謝謝？聽說 Web of Science 多了好幾個 AI 功能，牠想試試看。',learn:['先看 3-4：從一篇文獻找到更多文獻',DR+'#ch3-4'],db:['Web of Science','https://nccu.primo.exlibrisgroup.com/permalink/886NCCU_INST/id7pcp/alma991021156396705721'],dbnote:'',ask:'在 Web of Science 查一個主題，例如 gift giving，跟著 Deer 體驗三個 AI 功能：<ol style="margin:8px 0 0;padding-left:1.3em"><li><b>AI Overview</b>：查詢框下方會列出 AI 推薦的相關關鍵字。點開 AI Overview，它會把查詢結果做初步整理，指出這個主題的研究重點、重點期刊、主要研究機構和贊助機構。</li><li><b>關鍵字和語意檢索一起用</b>：結果排序可以選擇同時使用傳統關鍵字和 AI 語意檢索。語意檢索找到的文章，標題旁有一個小按鈕，點開就知道為什麼會找到這篇。</li><li><b>和文章對話</b>：看到「ProQuest Full Text on Web of Science」，可以用 DeepR 閱讀器跟文章做 AI 對話；點「View Full Text on ProQuest」，則是回到 ProQuest，用它的 AI 助理和文章對話。</li></ol>',tip:'AI Overview 只是初步整理，不能取代讀完整的原文。用中文查詢，會得到中文的摘要。政大訂購的是 Web of Science 的 SSCI（社會科學引文索引）。',bring:{q:'AI Overview 說這個主題的重點期刊或研究機構有哪些？你挑了哪一篇論文？',ph:'一個重點期刊或機構＋一篇論文標題'}},
+{d:11,k:'quest',deer:'Dyr',title:'Dyr 在收集數字',story:'Dyr 坐在河堤上收集數字。牠想知道：大家過聖誕節，到底花了多少錢？牠最喜歡讓人「咦？」一聲的統計圖，想帶一張回總部貼在牆上。',learn:['先看 1-4：掌握熱門或重要議題',DR+'#ch1-4'],db:['Statista','https://nccu.primo.exlibrisgroup.com/permalink/886NCCU_INST/1sca1pf/alma991021232087305721'],dbnote:'',ask:'進入 Statista 後，先點網頁上方的「Products」，找到其中的「Research AI」。提問「聖誕節的經濟效益」，就能看到它根據 Statista 收錄的專家產業報告和統計圖表整理出的回答。從回答附的來源裡，挑一張讓你「咦？」的統計圖。',tip:'Research AI 的回答是根據 Statista 收錄的資料整理的，點開附的統計圖和報告，才看得到完整的數字和出處。',bring:{q:'那張統計圖的標題是什麼？它讓你想到什麼？',ph:'圖表標題，加一句「我沒想到……」'}},
+{d:14,k:'quest',deer:'Ideer',title:'Ideer 的廣告牆',story:'Ideer 在半山腰做了一面廣告牆，貼滿牠喜歡的廣告。牠想再加一支聖誕廣告，請你推薦。',learn:['先看 2-4：資訊是怎麼產生的',DR+'#ch2-4'],db:['WARC（WARC.AI）','https://nccu.primo.exlibrisgroup.com/permalink/886NCCU_INST/id7pcp/alma991001311889705721'],dbnote:'',tip:'第一次使用 WARC，要先註冊個人帳號，才能登入使用 WARC.AI。',ask:'用 WARC.AI 問：「Show me creative Christmas advertising campaigns」。挑一支你最喜歡的案例。',bring:{q:'你推薦哪一個品牌的廣告？喜歡它哪裡？',ph:'品牌名稱',chips:['好笑','感人','好有創意','畫面好美']}},
+{d:17,k:'gift',title:'一封信，一場相遇',story:'聖誕老公公在達賢圖書館二樓，看到一封很舊的信、一張泛黃的照片、一篇塗改過好多次的手稿。這些東西原本屬於七位和政大有關的人，跨越半個世紀，最後在政大圖書館的特藏裡相遇了。他想：我這次掉在政大，是不是也算一場相遇？',text:'特藏展「在政大相遇」有一個線上展覽網站，可以先在線上逛完六個展區，再去現場看實物。逛的時候挑一件物件，試著問自己四個問題：<ol style="margin:8px 0 12px;padding-left:1.3em"><li>它是什麼？</li><li>誰留下了它？</li><li>它為何出現在這裡？</li><li>它又把我們帶向了誰？</li></ol>',btn:'逛線上特展「在政大相遇」',url:'https://da.lib.nccu.edu.tw/NCCU2026/',due:'2027-04-28',dueTxt:'現場展到 4/28',note:'現場展覽在達賢圖書館 2 樓特藏中心，2026/12/18 到 2027/4/28，週一至週五 09:00–17:00 開放。'},
+{d:18,k:'quest',deer:'Diar',title:'Diar 的茶葉故事',story:'Diar 在貓空的茶園一邊喝茶一邊想：木柵的茶，是從什麼時候開始種的？牠找到臺大的臺鵠（TAIHU），一個用臺灣歷史和文化資料來回答問題的 AI 系統，回答時每一句都會標出處。',learn:['先看 2-6：怎麼讀一手資料',DR+'#ch2-6'],db:['臺鵠 TAIHU','https://taihu.ntu.edu.tw/'],dbnote:'',ask:'在臺鵠問：「木柵茶的歷史」，看看它的回答，再點開每一句標的出處。想一想：<ol style="margin:8px 0 0;padding-left:1.3em"><li>它引用的是一手資料（例如當時的文獻、檔案、報紙），還是後人整理的二手資料？</li><li>這些是最好的資料嗎？如果不是，你還可以去哪裡找？例如圖書館的整合查詢、資料庫查詢入口，或是直接問館員。</li></ol>把回答留著，過幾天 Dier 的盲盒會用到。',tip:'第一次使用臺鵠，要先免費註冊帳號。AI 的回答只能幫你找到起點，它引用的不一定是最好、最完整的資料。',bring:{q:'臺鵠引用的資料裡，你覺得最有用的是哪一筆？如果要找更好的資料，你會去哪裡找？',ph:'一筆資料＋你會去哪裡找'}},
+{d:21,k:'quest',deer:'Dier',title:'Dier 想比比看',story:'Dier 聽完 Diar 從臺鵠讀到的木柵茶故事，一板一眼地說：「同一個問題，換一個 AI 問，答案會一樣嗎？」牠找到 Lumen，一個搭在「臺灣學術經典」上的學術 AI 搜尋，回答時也會附上文獻來源。',learn:['先看 1-2：先讀一點背景資料',DR+'#ch1-2'],db:['Lumen','https://www.lib.nccu.edu.tw/p/406-1000-5041,r17.php?Lang=zh-tw'],dbnote:'',ask:'在 Lumen 問同一個問題：「木柵茶的歷史」。把它的回答和你在臺鵠得到的回答放在一起比比看：講的重點一樣嗎？引用的資料一樣嗎？哪一邊引用的資料比較適合拿來寫報告？',tip:'第一次使用 Lumen，要先註冊帳號才能登入。兩個系統背後收錄的資料不一樣，回答不同很正常，比較的重點是各自根據什麼資料回答。',bring:{q:'臺鵠和 Lumen 的回答，你覺得最大的不同是什麼？',ph:'用一句話告訴 Dier'}},
+{d:24,k:'quest',deer:'Dare',title:'Dare 想跨界',story:'Dare 什麼都想試試看。牠想知道兩個看起來不相關的領域，會不會有人一起研究，例如音樂和心理，或是遊戲和教育。牠還好奇：用中文問和用英文問，AI 的回答會一樣嗎？',learn:['先看 3-5：各學科的查找門道',DR+'#ch3-5'],db:['Scopus','https://nccu.primo.exlibrisgroup.com/permalink/886NCCU_INST/id7pcp/alma991018099049705721'],dbnote:'',ask:'在 Scopus 的頁面上找到「Scopus AI」頁籤點進去，選兩個你有興趣的領域，問它們之間有沒有關係。<ol style="margin:8px 0 0;padding-left:1.3em"><li>同一個問題，先用中文問一次，再用英文問一次，比比看回答有什麼不同。</li><li>再打開 Deep Research 問一次，看看跟一般回答差在哪裡。</li></ol>',tip:'AI 摘要可能有誤。看到想用的內容，記得回到原文確認之後再引用。',bring:{q:'中文和英文、有沒有開 Deep Research，你發現最大的差異是什麼？',ph:'例如：英文問的時候……'}},
+{d:27,k:'gift',title:'把回憶留給政大',story:'快要飛回總部了，聖誕老公公想在政大留下一點東西。學生告訴他，政大的百年校慶互動地圖上，每個人都可以寫下自己的政大回憶。他寫了：「河堤的草地很軟，雪橇降落的時候一點都不痛。」',text:'在手繪的校園地圖上點建築，看它們的校史故事，也寫下一段你的政大回憶。逛得越多，等級會從新鮮人升到專家。',btn:'去校慶地圖寫回憶',url:'https://archives-anniversary-98.lib.nccu.edu.tw/'},
+{d:29,k:'fin',title:'尾牙，起飛',story:'今天是總部的大尾牙，世界各地分會的聖誕老公公都到齊了，只差台北分會。他把馴鹿一隻一隻套上雪橇，回頭跟政大說謝謝，準備從河堤起飛。'},
+{d:37,k:'bonus',title:'番外篇：雲上的相遇',story:'吃完總部的大尾牙，台北分會的聖誕老公公在飛回台北的路上寫信來了。<br><br>「今天在雲上，我遇到一位正要回天庭的老先生。他說今天是臘月廿四送神日，他是灶神，要去報告人間這一年的事。我們都抱著一大疊報告，聊了一路。<br><br>他問我：『你的報告寫什麼？』我說：『今年我在政大學到一件事：只要會問，圖書館裡什麼都找得到。』他看了看我塞滿的行李箱，笑著說：『看得出來。』<br><br>政大的大家，謝謝你們。明年聖誕節，台北分會見。』'}
+];
+/* ========= 30 天日記（每天自動多一頁） ========= */
+const DI=[
+['雪橇掉下來了','送完最後一份禮物，雪橇在政大上空晃了一下，就降落在河堤邊。八隻馴鹿嚇得四散。1/23 是總部的大尾牙，各分會都要到，我得在那之前找齊牠們。今天的盲盒是我的第一課。',{ev:'udn'}],
+['找到 Dear 了','早上下著小雨，我沿著風雨走廊往上走，看到一隻圍著紅圍巾的馴鹿縮在走廊裡看雨。「Dear！」牠是第一隻回來的。這條走廊有屋頂，下雨天也能從山下一路走到半山腰。',{found:'Dear'}],
+['Dear 想跟你說','聖誕節剛過，學期也結束了。今天不用做任何事，好好睡一覺。',{warm:1,yt:1}],
+['寒假第一天','Daar 說總部的冬天很長，想帶一本書回去。今天的盲盒在等你。',{ev:'udn'}],
+['看報紙','我想知道有沒有人拍到雪橇。原來圖書館訂了好幾家報紙，在家登入校外連線就能看。',{link:['打開新聞資料庫','https://nccu.primo.exlibrisgroup.com/discovery/collectionDiscovery?vid=886NCCU_INST:886NCCU_INST&collectionId=81220598860005721&lang=zh-tw']}],
+['藍色的鳥','一隻長尾巴的藍色鳥停在雪橇上，叫聲很大。學生說那是台灣藍鵲，是政大的老鄰居。牠往指南山飛去，好像在說：「還有一隻在那邊。」我想多認識台灣的動物，睡前聽了幾集 udn 一刻鯨選的《大自然的小秘密》。',{link:['聽《大自然的小秘密》',PICK.udn]}],
+['跨年夜','今年最後一天。我想挑五本書帶回總部，今天的盲盒跟電子書閱讀節有關。學生也給我看了一份今年國內外書店的年度書榜，還標出政大找得到的版本。',{link:['看 2026 年度書榜','https://mookrue.github.io/2026booklist/']}],
+['新年快樂','新的一年，不用一次立十個目標。今年想多讀一本書，就算一個好開始。',{warm:1}],
+['Deer 在達賢','Deer 在達賢圖書館找到一個靠窗的位子，說那裡好漂亮，可以讀一整天。二樓特藏中心有一個展覽「在政大相遇」，用書信、照片和手稿講政大人的故事，還有線上展覽網站可以先逛。今天的盲盒是 Deer 的。',{ev:'ex'}],
+['報告題目太大了','我想寫一份報告：〈如何在台灣找回走失的馴鹿〉。學生說題目太大了，要先縮小。',{link:['看 1-1 聚焦主題',DR+'#ch1-1'],yt:1}],
+['今晚看片','找鹿找累了，學生帶我去 Giloo 挑片。他們說港片要從《無間道》三部曲看起，想知道台灣怎麼變成晶片島，就看《造山者－世紀的賭注》。我最後選了數位修復的《琳達！琳達！》，看完好想組樂團。',{link:['去 Giloo 挑一部',PICK.giloo],giloo:1}],
+['Dyr 在收集數字','Dyr 坐在河堤上收集統計圖，說要貼滿總部的牆。今天的盲盒是牠的。'],
+['聖誕節正式結束了','今天是主顯節，很多國家的聖誕季到今天才結束。我看著日曆有點緊張：總部的大尾牙只剩兩個多禮拜。晚上我去 Giloo 的影展得獎區看了一部片，讓自己冷靜一下。',{link:['去 Giloo 看影展得獎作品',PICK.gtag],giloo:1}],
+['Ideer 說','想不到點子的時候，去散個步。很多好點子都是走路時想到的。',{warm:1}],
+['Ideer 在半山腰','Ideer 做了一面廣告牆，還缺一支聖誕廣告。今天的盲盒是牠的。'],
+['指南山上的穿山甲','在指南山的步道上，一隻穿山甲慢慢走過。牠一點都不怕人，但我記得：遠遠看就好，不要摸，也不要餵。'],
+['學寫文獻回顧','我想寫一份「馴鹿走失事件」的文獻回顧，學生推薦我看 e 學習網的〈文獻回顧大小事〉：文獻回顧不是把資料堆在一起，而是跟其他研究者對話；AI 可以幫忙拆關鍵詞、推薦文獻，但最後要由自己讀、自己判斷。',{link:['看〈文獻回顧大小事〉','https://lib.video.nccu.edu.tw/media/452'],vpn:1,yt:1}],
+['一封信','學生帶我去看圖書館的特藏展「在政大相遇」。有羅家倫、方豪、尉天驄等七位物品主人，他們留下的信、照片和手稿，最後都在政大相遇。今天的盲盒，是這個展覽的線上網站。'],
+['Diar 在貓空','Diar 跑到貓空的茶園讀舊文獻，單字本又多了好幾頁。我在茶園邊聽了一集《一場下午茶的人文素養課》，原來喝茶也有這麼多學問。今天的盲盒是 Diar 的。',{link:['聽《一場下午茶的人文素養課》',PICK.udn]}],
+['茶園的夕陽','從貓空往下看，整個政大都變成橘色的。總部看不到這麼長的夕陽。Diar 把茶葉裝了一小袋，說要帶回去給大家喝。我在政大的百年校慶地圖上，也偷偷寫下一段這個寒假的回憶。',{ev:'arc'}],
+['圖書館與論文的距離','研究生跟我說，寫論文不是最後才找圖書館。e 學習網的〈圖書館與論文的距離〉從找學位論文、用書目管理工具，講到 Turnitin 報告怎麼看、論文怎麼繳交，寒假先看一遍，下學期少走很多冤枉路。',{link:['看〈圖書館與論文的距離〉','https://lib.video.nccu.edu.tw/media/400'],vpn:1}],
+['Dier 在總圖','Dier 想拿 Diar 的木柵茶問題，換 Lumen 再問一次，比比看兩邊說的一不一樣。今天的盲盒是牠的。'],
+['Dier 說','規則看起來很麻煩，但它們通常是為了保護某個人。今天 Dier 難得放鬆，跟著《輕鬆學禪繞畫》畫了一整個下午。',{warm:1,yt:1,link:['跟著畫禪繞畫',PICK.udn]}],
+['寫一封感謝信','我想寫信謝謝馴鹿們，還想引用牠們說過的話。引用、改寫、摘要，原來不一樣。',{link:['看 5-2 引述、改寫與摘要',DR+'#ch5-2']}],
+['Dare 想跨界','Dare 說牠想同時研究音樂和心理，還想知道用中文和英文問 AI，答案會不會不一樣。今天的盲盒是牠的。'],
+['指南宮的鐘聲','站在半山腰，聽得到遠遠的鐘聲。Dare 說牠在指南山後面發現一條小路，下次還想去。回程我邊走邊聽《安藤忠雄的極簡建築之歌》和《圓頂的故事》，從此看每棟房子都不一樣了。',{link:['聽建築的故事',PICK.udn]}],
+['雪橇修好了','八隻馴鹿圍著雪橇，Daar 檢查路線，Dyr 算重量，Dier 確認規定。我把鈴鐺擦得亮亮的。'],
+['留一張地圖','我畫了一張政大地圖想留給大家，但要選哪一種授權，別人才能放心拿去改？學生教我用創用 CC 組合器試一次。今天的盲盒，是在校慶地圖上留下回憶。',{link:['玩 5-4 CC 組合器',DR+'#ch5-4']}],
+['尾牙前夕','我跟著《無事烹小鮮》學了一道菜，要帶去總部的尾牙。今晚點名：Dear、Daar、Deer、Dyr、Ideer、Diar、Dier、Dare……還有誰沒回來嗎？明天總部的大尾牙就要開桌，各分會的聖誕老公公都在等。謝謝你這個寒假陪我。',{warm:1,link:['看《無事烹小鮮》',PICK.udn]}],
+['尾牙','總部的大尾牙今晚開桌。打開最後一個盲盒，送我飛回總部。']
+];
+const YT='https://www.youtube.com/playlist?list=PLP8L7WusuLBs';
+const EV=[
+ {id:'udn',t:'udn 借閱王「閱讀豐收祭・我獨自升級」',who:'udn 讀書館',d:'在 udn 讀書館借電子書、看影音課程，累計借閱數就能參加抽獎；另有分享指定作家書單的活動。',due:'2026-12-28',dueTxt:'12/28 截止',url:'https://reading.udn.com/libnew/act/20261029/',c:'hB'},
+ {id:'igp',t:'第 4 屆 IGP 電子書閱讀節',who:'TAEBDC 成員館師生',d:'在試用專區挑 5 本不同的國際出版社電子書，複製書目資訊送出表單就算參加，可以重複參加。在家要先設定校外連線。',due:'2027-01-31',dueTxt:'1/31 23:59 截止',url:'https://www.igroup.com.tw/igp-reading-festival-2026/',c:'hM'},
+ {id:'ex',t:'特藏展「在政大相遇」',who:'線上展覽＋達賢圖書館 2 樓特藏中心',d:'這是一個線上展覽網站，可以先在線上逛完六個展區，再去現場看實物。從羅家倫、方豪到尉天驄等七位物品主人的書信、照片與手稿，看見百年政大的相遇。現場週一至週五 09:00–17:00 開放。',due:'2027-04-28',dueTxt:'現場展到 4/28',start:'2026-12-18',url:'https://da.lib.nccu.edu.tw/NCCU2026/',c:'hF'},
+ {id:'arc',t:'政大百年校慶互動地圖',who:'政大校史',d:'在手繪的政大校園地圖上點建築，看它們的校史故事，也可以寫下你自己的政大回憶。逛得越多，等級會從新鮮人一路升到專家。',url:'https://archives-anniversary-98.lib.nccu.edu.tw/',c:'hC'},
+ {id:'udnv',t:'udn「一刻鯨選」聲音與影像課程',who:'臺灣學術電子書聯盟 udn 讀書館',d:'睡前聽《大自然的小秘密》、下午聽《一場下午茶的人文素養課》、動手跟著《輕鬆學禪繞畫》。12/28 前借影音課程，還能算進 udn 借閱王的借閱數。',url:'https://nccu.primo.exlibrisgroup.com/permalink/886NCCU_INST/1sca1pf/alma991021166899305721',c:'hF'},
+ {id:'giloo',t:'Giloo 紀實影音：上千部電影和紀錄片',who:'政大校園方案・在台灣的 IP 都能看',d:'港片迷看《無間道》三部曲，想懂台灣半導體看《造山者－世紀的賭注》，想輕鬆一點看數位修復的《琳達！琳達！》。第一次用要先驗證：到 Giloo 校園方案頁面選「驗證師生身份」，用政大信箱（@nccu.edu.tw 或 @g.nccu.edu.tw）註冊，再到信箱點驗證信就開通了。',url:'https://nccu.primo.exlibrisgroup.com/permalink/886NCCU_INST/1sca1pf/alma991021284487305721',url2:['先去校園方案頁面驗證','https://giloo.ist/education'],c:'hB'},
+ {id:'v1',t:'e 學習網〈文獻回顧大小事〉',who:'政大圖書館 e 學習網',d:'文獻回顧的目的、關鍵詞和布林邏輯、篩選和閱讀文獻的方法，以及用 AI 輔助時要注意的事。',url:'https://lib.video.nccu.edu.tw/media/452',vpn:1,c:'hS'},
+ {id:'v2',t:'e 學習網〈圖書館與論文的距離〉',who:'政大圖書館 e 學習網',d:'寫論文的每個階段，圖書館可以幫什麼：找學位論文、書目管理工具、Turnitin 報告判讀、論文繳交與離校。',url:'https://lib.video.nccu.edu.tw/media/400',vpn:1,c:'hS'},
+ {id:'v3',t:'e 學習網〈圖書館新手村〉',who:'給還不熟悉圖書館資源和服務的你',d:'第一次用政大圖書館？從借書、找資料到各種服務，先看這支就上手。',url:'https://lib.video.nccu.edu.tw/media/335',vpn:1,c:'hS'},
+ {id:'v4',t:'e 學習網〈圖書館資源的 AI 功能〉',who:'給想多了解資料庫 AI 功能的你',d:'這個遊戲裡玩到的資料庫 AI 功能，想知道更多用法，可以看這支。',url:'https://lib.video.nccu.edu.tw/media/444',vpn:1,c:'hS'},
+ {id:'genai',t:'政大圖書館生成式 AI 使用指引・問答入口',who:'用問題找答案',d:'想知道寫報告能不能用 AI、要怎麼揭露、怎麼引用 AI 的內容？從問答式入口直接點你的問題。',url:'https://www.lib.nccu.edu.tw/var/file/0/1000/img/117/ncculibgenai-qa.html',c:'hM'},
+ {id:'yt',t:'政大圖書館 AI 短影片（18 支）',who:'YouTube 播放清單',d:'一支短短的，用短影片講 AI 時代查資料的小觀念，搭公車的時候就能看完一支。',url:YT,c:'hB'}
+];
+const daysTo=iso=>{const [y,m,d]=iso.split('-').map(Number);return Math.round((new Date(y,m-1,d)-now())/864e5)};
+function dueTag(iso,txt){const n=daysTo(iso);const over=n<0;return`<span class="due${over?' over':n<=7?' hot':''}">${over?'已結束':txt}${!over?(n===0?'・今天截止':`・還有 ${n} 天`):''}</span>`}
+function evMini(id){const e=EV.find(x=>x.id===id);if(!e)return'';return`<a class="mini" href="${e.url}" target="_blank" rel="noopener">${e.t} ↗</a> ${e.due?dueTag(e.due,e.dueTxt):''}`}
+function drawBoard(){const E2=[...EV].sort((a,b)=>(a.due?daysTo(a.due):999)-(b.due?daysTo(b.due):999));document.getElementById('board').innerHTML=E2.map((e,k)=>`<article class="pin" style="--rot:${[-2,1.5,-1,2,-1.5,1,-2,1.5,-1,2,-1.5,1][k%12]}deg"><svg class="tack" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="9" fill="url(#${e.c})" stroke="#2e2320" stroke-width="2"/></svg>${e.due?dueTag(e.due,e.dueTxt):e.vpn?'<span class="due vpn">校外要先連 VPN</span>':''}<h3>${e.t}</h3>${e.who?`<div class="who">${e.who}</div>`:''}<p>${e.d}</p><a class="go" href="${e.url}" target="_blank" rel="noopener">去看看 ↗</a>${e.url2?`<a class="mini" style="display:block;margin-top:8px" href="${e.url2[1]}" target="_blank" rel="noopener">${e.url2[0]} ↗</a>`:''}${e.sample?'<p class="sample" style="margin-top:6px">說明待補</p>':''}</article>`).join('')}
+const BADGES=[['ch1','題目精煉師'],['ch2','資料鑑定家'],['ch3','檢索魔法師'],['ch4','防雷守門員'],['ch5','學術誠信達人'],['ch6','資源導航員']];
+const WD='日一二三四五六',START=new Date(2026,11,25);
+const day=i=>new Date(2026,11,25+i),md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const HATCH=['hB','hC','hF','hM'];
+const SIZE=['w2 h2','','','h2','','w2','','','h2','','','w2 h2',''];
+
+/* ========= 手繪圖 ========= */
+const santaSVG=(r=74)=>{const B=[[-36,8,18],[36,8,18],[-28,30,21],[28,30,21],[0,40,24],[-14,16,22],[14,16,22]];const bc=(st)=>B.map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="#fff" ${st}/>`).join('');
+ return `<circle r="${r}" fill="#fffdf8" stroke="#2e2320" stroke-width="3"/><ellipse cy="-6" rx="31" ry="27" fill="#f7d2b6" stroke="#2e2320" stroke-width="2.6"/>${bc('stroke="#2e2320" stroke-width="5"')}${bc('')}<path d="M-34 -30 C-30 -74 18 -86 44 -60 C52 -52 54 -46 52 -40 L38 -36 C34 -46 26 -50 20 -44 L34 -30Z" fill="url(#hB)" stroke="#2e2320" stroke-width="2.6" stroke-linejoin="round"/><rect x="-40" y="-36" width="80" height="16" rx="8" fill="#fff" stroke="#2e2320" stroke-width="2.6"/><circle cx="52" cy="-38" r="10" fill="#fff" stroke="#2e2320" stroke-width="2.6"/><path d="M-17 -9 q5 -6 10 0 M7 -9 q5 -6 10 0" fill="none" stroke="#2e2320" stroke-width="3" stroke-linecap="round"/><circle cx="-21" cy="1" r="5" fill="#f2a0a0"/><circle cx="21" cy="1" r="5" fill="#f2a0a0"/><path d="M0 9 C-7 3 -20 4 -25 12 C-17 9 -8 14 0 11 C8 14 17 9 25 12 C20 4 7 3 0 9Z" fill="#fff" stroke="#2e2320" stroke-width="2.4" stroke-linejoin="round"/><circle cy="4" r="6" fill="#e35d5d" stroke="#2e2320" stroke-width="2"/><path d="M-5 21 q5 5 10 0" fill="none" stroke="#c62b2f" stroke-width="2.6" stroke-linecap="round"/>`};
+const ACC={
+ scarf:'<path d="M-26 26 Q0 40 26 26 L26 34 Q0 48 -26 34Z" fill="url(#hB)" stroke="#3a2e27" stroke-width="2"/><rect x="10" y="30" width="10" height="20" rx="3" fill="url(#hB)" stroke="#3a2e27" stroke-width="2"/>',
+ flag:'<path d="M30 -30 L30 6" stroke="#3a2e27" stroke-width="3"/><path d="M30 -30 L50 -24 L30 -16Z" fill="url(#hM)" stroke="#3a2e27" stroke-width="2"/>',
+ glasses:'<circle cx="-12" cy="-2" r="8" fill="none" stroke="#3a2e27" stroke-width="2.6"/><circle cx="12" cy="-2" r="8" fill="none" stroke="#3a2e27" stroke-width="2.6"/><path d="M-4 -2 L4 -2" stroke="#3a2e27" stroke-width="2.6"/>',
+ coin:'<circle cx="30" cy="24" r="12" fill="url(#hM)" stroke="#3a2e27" stroke-width="2.5"/><text x="30" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="#3a2e27">$</text>',
+ bulb:'<circle cx="0" cy="-54" r="11" fill="url(#hM)" stroke="#3a2e27" stroke-width="2.5"/><path d="M-6 -46 L6 -46 M-5 -41 L5 -41" stroke="#3a2e27" stroke-width="2.5"/>',
+ book:'<rect x="16" y="14" width="24" height="18" rx="2" fill="url(#hF)" stroke="#3a2e27" stroke-width="2"/><path d="M28 14 L28 32" stroke="#3a2e27" stroke-width="2"/>',
+ bow:'<path d="M-12 30 L0 36 L-12 42Z M12 30 L0 36 L12 42Z" fill="url(#hS)" stroke="#3a2e27" stroke-width="2"/>',
+ star:'<path d="M0 -42 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="url(#hM)" stroke="#3a2e27" stroke-width="2"/>'
+};
+const deerSVG=(acc,f=true,r=48)=>f?`<circle r="${r}" fill="#fbf5ea" stroke="#3a2e27" stroke-width="2.5"/><path d="M-20 -22 L-28 -44 M-24 -34 L-36 -38 M20 -22 L28 -44 M24 -34 L36 -38" stroke="#7a4a20" stroke-width="5" stroke-linecap="round"/><ellipse cx="-27" cy="-14" rx="9" ry="5" fill="url(#hT)" stroke="#3a2e27" stroke-width="2" transform="rotate(-25 -27 -14)"/><ellipse cx="27" cy="-14" rx="9" ry="5" fill="url(#hT)" stroke="#3a2e27" stroke-width="2" transform="rotate(25 27 -14)"/><circle cy="6" r="30" fill="url(#hT)" stroke="#3a2e27" stroke-width="2.5"/><ellipse cy="18" rx="17" ry="12" fill="#f6e3c6" stroke="#3a2e27" stroke-width="2"/><circle cx="-11" cy="-2" r="3.5" fill="#3a2e27"/><circle cx="11" cy="-2" r="3.5" fill="#3a2e27"/><ellipse cy="13" rx="7" ry="5" fill="url(#hB)" stroke="#3a2e27" stroke-width="2"/><path d="M-4 22 Q0 25 4 22" fill="none" stroke="#3a2e27" stroke-width="2" stroke-linecap="round"/>${ACC[acc]||''}`
+ :`<circle r="${r}" fill="none" stroke="#7a6656" stroke-width="2.5" stroke-dasharray="7 6"/><path d="M-20 -22 L-28 -44 M20 -22 L28 -44" stroke="#b6a48e" stroke-width="5" stroke-linecap="round"/><circle cy="6" r="30" fill="#d9c8ae" stroke="#7a6656" stroke-width="2"/><text y="18" text-anchor="middle" font-size="34" font-family="Iansui" fill="#7a6656">?</text>`;
+const giftSVG=h=>`<rect x="-30" y="-14" width="60" height="44" rx="3" fill="url(#${h})" stroke="#3a2e27" stroke-width="3"/><rect x="-36" y="-26" width="72" height="16" rx="3" fill="url(#${h})" stroke="#3a2e27" stroke-width="3"/><path d="M0 -26 L0 30" stroke="#3a2e27" stroke-width="3"/><path d="M0 -26 Q-24 -48 -14 -28 M0 -26 Q24 -48 14 -28" fill="none" stroke="#3a2e27" stroke-width="3" stroke-linecap="round"/>`;
+/* 盲盒：closed = 有蓋子；open = 蓋子飛起、露出內容 */
+function boxArt(h,open){
+  const lid=open?'<g transform="translate(-18 -50) rotate(-16)"><rect x="-48" y="-12" width="96" height="24" rx="4" fill="url(#'+h+')" stroke="#3a2e27" stroke-width="3"/></g>':'<rect x="-62" y="-44" width="124" height="28" rx="4" fill="url(#'+h+')" stroke="#3a2e27" stroke-width="3"/><path d="M-6 -44 L-6 -16 M6 -44 L6 -16" stroke="#fbf5ea" stroke-width="5"/><path d="M0 -44 Q-26 -74 -12 -46 M0 -44 Q26 -74 12 -46" fill="none" stroke="#3a2e27" stroke-width="3" stroke-linecap="round"/>';
+  return `<svg class="art" viewBox="-70 -80 140 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-54" y="-18" width="108" height="78" rx="4" fill="url(#${h})" stroke="#3a2e27" stroke-width="3"/>${open?'<rect x="-46" y="-12" width="92" height="20" fill="rgba(58,46,39,.18)"/>':'<path d="M-6 -18 L-6 60 M6 -18 L6 60" stroke="#fbf5ea" stroke-width="5"/>'}${lid}</svg>`;
+}
+/* 手繪外框 */
+function sketch(){document.querySelectorAll('[data-sk]').forEach((el,k)=>{if(el.querySelector(':scope>.frame'))return;let s=k*97+13;const R=()=>{s=(s*9301+49297)%233280;return s/233280-.5};
+  const pts=(o)=>{const P=[[2,2],[50,1],[98,2],[99,50],[98,98],[50,99],[2,98],[1,50]];return 'M'+P.map(([x,y])=>`${(x+R()*o).toFixed(1)} ${(y+R()*o).toFixed(1)}`).join(' L')+' Z'};
+  el.insertAdjacentHTML('afterbegin',`<svg class="frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${pts(2.2)}" fill="none" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round" style="color:var(--line)"/><path d="${pts(1.6)}" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke" opacity=".5" style="color:var(--line)"/></svg>`)})}
+
+/* ========= 狀態 ========= */
+const KEY='nccu-santa-2026';
+let S={opened:[],found:[],mode:'date',name9:'',bag:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+S.opened=S.opened.filter(x=>typeof x==='string');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const preview=location.hash==='#preview';let off=0;
+const now=()=>{if(preview)return day(off);const n=new Date();n.setHours(0,0,0,0);return n};
+const ti=()=>Math.round((now()-START)/864e5);
+const can=d=>S.mode==='all'||d<=ti();
+const bid=b=>'b'+b.d;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const foundAll=()=>{const f=[...S.found];if(can(1)&&!f.includes('Dear'))f.unshift('Dear');return f};
+
+/* ========= 盲盒牆 ========= */
+function drawWall(){
+  const t=ti();
+  document.getElementById('wall').innerHTML=BOX.map((b,k)=>{const op=S.opened.includes(bid(b)),lk=!can(b.d),dn=b.deer&&S.found.includes(b.deer),h=HATCH[k%4],dt=day(b.d),bonus=b.k==='bonus';
+    const lab=lk?(bonus?'1/31 送神日':`${md(dt)} 才能開`):op?esc(b.title):(b.d===t?'今天可以開！':`${md(dt)}・可以開了`);
+    const inner=b.deer?`<svg class="in" viewBox="-56 -62 112 116">${deerSVG(DEER.find(x=>x.n===b.deer).acc,true)}</svg>`:b.k==='fin'?`<svg class="in" viewBox="-80 -86 160 170">${santaSVG()}</svg>`:`<svg class="in" viewBox="-44 -50 88 86">${giftSVG(h)}</svg>`;
+    return`<button class="bx ${SIZE[k]}${lk?' lock':op?' open':' ready'}${dn?' done':''}${bonus?' bonus':''}" data-k="${k}" style="--r:${(k%2?3:-4)}deg" aria-label="第 ${k+1} 個盲盒，${lab}">${boxArt(h,op)}${op?inner:`<span class="num">${bonus?'番外':k+1}</span>`}<span class="lab">${lab}</span></button>`}).join('');
+  document.getElementById('mDate').setAttribute('aria-pressed',S.mode==='date');document.getElementById('mAll').setAttribute('aria-pressed',S.mode==='all');
+  document.getElementById('modeTxt').textContent=S.mode==='all'?'全部打開了，想先看哪個都可以。':(t<0?'12/25 開第一個盒子。':'還沒到日期的盒子會鎖著，想一次看完也可以切換。');
+}
+document.getElementById('wall').addEventListener('click',e=>{const b=e.target.closest('.bx');if(!b)return;const k=+b.dataset.k;if(!can(BOX[k].d)){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');sfx('lock');return}b.classList.add('pop');sfx('open');setTimeout(()=>open(k),380)});
+
+/* ========= 日記 ========= */
+let showAll=false;
+function drawDiary(){
+  const t=ti(),last=S.mode==='all'?29:Math.min(29,t);const nb=document.getElementById('nb');
+  if(last<0){nb.innerHTML='<div class="en"><p class="warm" style="font-family:Iansui,sans-serif;font-size:21px">日記從 12/25 開始寫。聖誕節見！</p></div>';return}
+  const ids=[];for(let i=last;i>=0;i--)ids.push(i);
+  const shown=showAll?ids:ids.slice(0,1);
+  nb.innerHTML=shown.map(i=>{const [h,p,o={}]=DI[i],d=day(i),bx=BOX.find(b=>b.d===i);
+    return`<div class="en"><div class="d">${md(d)}<small>星期${WD[d.getDay()]}</small></div><h3>${h}</h3><p class="${o.warm?'warm':''}">${p}</p>${o.found?`<span class="tagbox">${o.found} 回到雪橇旁了</span>`:''}${o.link?`<a class="mini" href="${o.link[1]}" target="_blank" rel="noopener">${o.link[0]} ↗</a>${o.vpn?'<span class="tagbox" style="margin-left:8px">校外要先連 VPN 才看得到</span>':''}${o.giloo?`<br><span class="tagbox">第一次看要先用政大信箱驗證</span> <a class="mini" href="${PICK.gedu}" target="_blank" rel="noopener">Giloo 校園方案驗證 ↗</a>`:''}${o.link&&o.link[1]===PICK.udn?'<span class="tagbox" style="margin-left:8px">校外先登入校外連線</span>':''}${o.sample?' <span class="sample">連結待補</span>':''}`:''}${o.ev?`<div style="margin-top:8px">${evMini(o.ev)}</div>`:''}${o.yt?`<br><a class="mini" href="${YT}" target="_blank" rel="noopener">週日短片時間：挑一支政大圖書館的 AI 短影片 ↗</a>`:''}${bx?`<br><a class="mini" href="#boxes" data-open="${BOX.indexOf(bx)}">打開第 ${BOX.indexOf(bx)+1} 個盲盒 →</a>`:''}</div>`}).join('')+
+  (ids.length>1?`<button class="more" id="more">${showAll?'收起來':`翻前面的 ${ids.length-1} 頁`}</button>`:'')+(last<29?`<p class="future">明天會多一頁。</p>`:'');
+}
+document.getElementById('nb').addEventListener('click',e=>{if(e.target.id==='more'){showAll=!showAll;drawDiary();return}const a=e.target.closest('[data-open]');if(a){e.preventDefault();open(+a.dataset.open)}});
+
+/* ========= 地圖 ========= */
+document.getElementById('posterSanta').innerHTML=santaSVG();
+document.getElementById('sleigh').innerHTML='<path d="M-46 14 L40 14 Q56 14 52 -6" fill="none" stroke="#3a2e27" stroke-width="5" stroke-linecap="round"/><rect x="-40" y="-22" width="66" height="30" rx="6" fill="url(#hB)" stroke="#3a2e27" stroke-width="3"/><path d="M-54 28 L46 28" stroke="#3a2e27" stroke-width="5" stroke-linecap="round"/>';
+const route=document.getElementById('route'),RL=route.getTotalLength();
+function drawMap(){
+  const F=foundAll(),t=ti(),flown=S.opened.includes('b29');
+  document.getElementById('deers').innerHTML=DEER.map(d=>{const f=F.includes(d.n);return`<g class="dp" transform="translate(${d.x} ${d.y}) scale(.62)" data-deer="${d.n}" tabindex="0" role="button" aria-label="${d.n}${f?'，已找回':'，還沒找到'}" filter="url(#pen)"><g class="${f?'bob':''}" style="animation-delay:-${(d.x%7)/2}s">${deerSVG(d.acc,f)}</g><text y="78" text-anchor="middle" font-size="30" font-family="Iansui" fill="${f?'#b9454c':'#7a6656'}" paint-order="stroke" stroke="#ecdcc2" stroke-width="7">${d.n}</text></g>`}).join('');
+  const prog=flown?1:Math.max(0,Math.min(29,S.mode==='all'?29:t))/29*.92,p=route.getPointAtLength(RL*prog);
+  const s=document.getElementById('santa');s.setAttribute('transform',`translate(${p.x.toFixed(1)} ${(p.y-30).toFixed(1)}) scale(.5)`);s.innerHTML=`<g class="bob">${santaSVG()}</g>`;
+  const left=21-t;document.getElementById('cd').textContent=t<0?'12/25 出發':left>0?`距離尾牙前夕還有 ${left} 天`:left===0?'今天就是尾牙前夕！':'尾牙到了';
+  document.getElementById('nFound').textContent=F.length;document.getElementById('nOpen').textContent=S.opened.filter(x=>x!=='b37').length;
+  document.getElementById('swipe').textContent=innerWidth<760?'地圖可以左右滑動。':'';
+}
+document.getElementById('deck').addEventListener('click',e=>{const g=e.target.closest('[data-deer]');if(!g)return;const k=BOX.findIndex(b=>b.deer===g.dataset.deer);if(k>=0)open(k)});
+document.getElementById('deers').addEventListener('click',e=>{const g=e.target.closest('[data-deer]');if(!g)return;const k=BOX.findIndex(b=>b.deer===g.dataset.deer);if(k>=0)open(k);else{document.getElementById('nb').scrollIntoView({behavior:'smooth',block:'center'})}});
+
+/* ========= 點名簿 ========= */
+function drawDeck(){
+  const F=foundAll();
+  document.getElementById('deck').innerHTML=DEER.map(d=>{const f=F.includes(d.n);return`<button class="dc${f?'':' miss'}" data-deer="${d.n}" title="${d.say}・${d.p}"><svg viewBox="-56 -62 112 116" aria-hidden="true">${deerSVG(d.acc,f)}</svg><b>${d.n}</b><span class="tg">${d.db}</span></button>`}).join('')+`<div class="dc miss"><svg viewBox="-56 -62 112 116" aria-hidden="true">${deerSVG('',false)}</svg><b>${S.name9?esc(S.name9):'第 9 隻'}</b><span class="tg">1/23 命名</span></div>`;
+}
+function soon(){const e=EV.filter(x=>x.due&&daysTo(x.due)>=0&&!x.start).sort((a,b)=>daysTo(a.due)-daysTo(b.due))[0];document.getElementById('soon').innerHTML=e?`快截止：<a href="#board-sec" style="color:#ffd978">${e.t}</a>，${e.dueTxt}`:''}
+function all(){soon();drawWall();drawBoard();drawDiary();drawMap();drawDeck();sketch();if(preview)document.getElementById('pvd').textContent=`模擬今天：${md(now())}`}
+
+/* ========= 打開盲盒 ========= */
+const dlg=document.getElementById('dlg');let cur=-1;
+function open(k){
+  const b=BOX[k];if(!b||!can(b.d))return;cur=k;
+  if(!S.opened.includes(bid(b))){S.opened.push(bid(b));save();confetti(24)}
+  const dr=b.deer&&DEER.find(x=>x.n===b.deer);
+  const ic=document.getElementById('dIcon');
+  if(dr){ic.setAttribute('viewBox','-60 -64 120 124');ic.innerHTML=deerSVG(dr.acc,true,56)}
+  else if(b.k==='fin'||b.k==='bonus'){ic.setAttribute('viewBox','-80 -86 160 170');ic.innerHTML=santaSVG()}
+  else{ic.setAttribute('viewBox','-44 -50 88 86');ic.innerHTML=giftSVG(HATCH[k%4])}
+  const d=day(b.d);
+  document.getElementById('dDate').textContent=b.k==='bonus'?'1/31・送神日・番外篇':`第 ${k+1} 個盲盒・${md(d)} 星期${WD[d.getDay()]}`;
+  document.getElementById('dTitle').textContent=b.title;
+  let h=`<p class="story">${b.story}</p>`;if(b.k==='bonus')h+=`<p><a class="go alt" href="https://forms.gle/LRDY2aqKLg6RMw7a6" target="_blank" rel="noopener">玩完了？給圖書館一點回饋 ↗</a></p>`;
+  if(b.k==='gift'){h+=`${b.due?dueTag(b.due,b.dueTxt):''}<p>${b.text}</p><a class="go" href="${b.url}" target="_blank" rel="noopener">${b.btn} ↗</a>`;if(b.extra)h+=`<p style="margin:14px 0 6px">${b.extraNote||''}</p>`+b.extra.map(([t,u])=>`<p style="margin:6px 0 0"><a class="go alt" href="${u}" target="_blank" rel="noopener">${t} ↗</a></p>`).join('');if(b.note)h+=`<p class="note">${b.note}</p>`;}
+  if(b.k==='quest')h+=quest(b);
+  if(b.k==='fin')h+=finale();
+  if(b.sample)h+=`<p class="sample">示意內容，連結待補</p>`;
+  document.getElementById('dBody').innerHTML=h;
+  if(!dlg.open)dlg.showModal();all();
+}
+function quest(b){
+  const got=S.found.includes(b.deer);
+  let h=`<div class="step"><span class="n">1</span><div><p>先花五分鐘學一招。</p><a class="go alt" href="${b.learn[1]}" target="_blank" rel="noopener">${b.learn[0]} ↗</a></div></div>
+  <div class="step"><span class="n">2</span><div><div style="margin:0 0 8px">${b.ask}</div><a class="go" href="${b.db[1]}" target="_blank" rel="noopener">打開 ${b.db[0]} ↗</a>${b.tip?`<p class="fb no" style="margin-top:8px;font-size:15px">${b.tip}</p>`:''}<p class="sample" style="margin-top:6px">${b.dbnote??'目前連到資料庫查詢入口，請搜尋資料庫名稱。直接連結待補。'}</p></div></div>
+  <div class="step"><span class="n">3</span><div><p><b>放進行李箱。</b>${b.bring.q}</p>`;
+  if(got)h+=`<p class="fb ok"><b>${b.deer} 已經回來了。</b>行李箱裡有：${esc(S.bag[b.deer]||'')}</p>`;
+  else h+=`${b.bring.chips?`<div class="chips" id="qc">${b.bring.chips.map(c=>`<button class="chip" aria-pressed="false">${c}</button>`).join('')}</div>`:''}<div class="namebox"><input id="qi" maxlength="80" placeholder="${b.bring.ph}" aria-label="${b.bring.q}"><button class="go" id="qs">放進行李箱</button></div><div class="fb" id="qf" aria-live="polite"></div>`;
+  return h+`</div></div><p class="note">沒有標準答案，找到你喜歡的就好。資料庫在校外要先登入校外連線。</p>`;
+}
+function bagHTML(){const B=S.bag||{},ks=DEER.filter(d=>B[d.n]);if(!ks.length)return'';return`<p style="margin-top:14px"><b>聖誕老公公的行李箱</b></p><ul class="bag">${ks.map(d=>`<li><b>${d.n}</b>：${esc(B[d.n])}</li>`).join('')}</ul><button class="btn2" id="cpb">複製我的寒假收穫清單</button>`}
+function finale(){
+  const n=foundAll().length;
+  return `<p class="fb ok">你幫他找回了 <b>${n} / 8</b> 隻馴鹿。${n===8?'全員到齊，趕上尾牙了！':'沒趕上的馴鹿會自己飛回總部，牠們認得路，只是會晚一點入座。'}</p>
+  ${bagHTML()}<p style="margin-top:14px"><b>幫第 9 隻小馴鹿取名</b>：什麼名字都可以，自由發揮，牠會出現在點名簿上。</p>
+  <div class="namebox"><input id="nm" maxlength="16" placeholder="幫牠取個名字" value="${esc(S.name9)}" aria-label="小馴鹿的名字"><button class="go" id="nmb">取好了</button></div><div class="fb" id="nmf"></div>
+  <p style="margin-top:14px"><a class="go alt" href="${DR}#notes" target="_blank" rel="noopener">把這個寒假的收穫記進研究筆記 ↗</a></p>
+  <button class="go" id="flyb" style="margin-top:10px">送他飛回總部</button><p style="margin-top:14px"><a class="go alt" href="https://forms.gle/LRDY2aqKLg6RMw7a6" target="_blank" rel="noopener">給圖書館一點回饋 ↗</a></p><p class="note">回饋表單沒有抽獎，只是想知道這個寒假遊戲對你有沒有幫助。1/31 還有一個番外篇。</p>`;
+}
+document.getElementById('dBody').addEventListener('click',e=>{
+  const b=BOX[cur];const c=e.target.closest('.chip');
+  if(c){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');return}
+  if(e.target.id==='qs'){const v=document.getElementById('qi').value.trim(),fb=document.getElementById('qf');const ch=[...document.querySelectorAll('#qc .chip[aria-pressed=true]')].map(x=>x.textContent);
+    if(!v){fb.className='fb no';fb.textContent='先寫下你找到的東西，再放進行李箱。';return}
+    S.bag=S.bag||{};S.bag[b.deer]=v+(ch.length?`（${ch.join('、')}）`:'');fb.className='fb ok';fb.innerHTML=`<b>${b.deer} 回來了！</b>牠開心地把東西收進行李箱。`;e.target.disabled=true;win(b.deer);return}
+  if(e.target.id==='cpb'){const B=S.bag||{};const t='我的寒假收穫清單\n'+DEER.filter(d=>B[d.n]).map(d=>`${d.n}（${d.db}）：${B[d.n]}`).join('\n');const ok=()=>e.target.textContent='已複製 ✓';try{navigator.clipboard.writeText(t).then(ok,()=>{})}catch(x){}return}
+  if(e.target.id==='nmb'){const v=document.getElementById('nm').value.trim(),fb=document.getElementById('nmf');if(!v){fb.className='fb no';fb.textContent='先取一個名字吧。';return}S.name9=v;save();fb.className='fb ok';fb.textContent=`第 9 隻小馴鹿現在叫 ${v}。`;drawDeck();sketch();return}
+  if(e.target.id==='flyb'){dlg.close();document.getElementById('map').scrollIntoView({behavior:'smooth'});const s=document.getElementById('santa');setTimeout(()=>{s.classList.add('fly');confetti(50);sfx('fly')},700);setTimeout(()=>{s.classList.remove('fly');drawMap()},4300)}
+});
+function win(n){if(!S.found.includes(n)){S.found.push(n);save();confetti(30);sfx('win')}drawWall();drawMap();drawDeck();sketch()}
+document.getElementById('dx').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ========= 開法 ========= */
+const ask=document.getElementById('ask');
+document.getElementById('mDate').onclick=()=>{S.mode='date';save();all()};
+document.getElementById('mAll').onclick=()=>{if(S.mode!=='all')ask.showModal()};
+document.getElementById('aYes').onclick=()=>{S.mode='all';save();ask.close();all()};
+document.getElementById('aNo').onclick=()=>ask.close();
+
+/* ========= 紙片 ========= */
+function confetti(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const C=['#b9454c','#5f95bd','#4d7a5c','#d79b2e'];for(let k=0;k<n;k++){const f=document.createElement('span');Object.assign(f.style,{position:'fixed',top:'-16px',left:Math.random()*100+'vw',width:6+Math.random()*7+'px',height:10+Math.random()*8+'px',background:C[k%4],borderRadius:'2px',zIndex:60,pointerEvents:'none',transition:`transform ${2.6+Math.random()*2.4}s cubic-bezier(.3,.6,.6,1)`});document.body.appendChild(f);requestAnimationFrame(()=>requestAnimationFrame(()=>f.style.transform=`translate(${(Math.random()-.5)*160}px,110vh) rotate(${Math.random()*720}deg)`));setTimeout(()=>f.remove(),6000)}}
+
+
+/* ========= 雪花 ========= */
+document.querySelectorAll('.snowf').forEach(el=>{el.innerHTML=Array.from({length:+el.dataset.n},()=>`<i style="left:${Math.random()*100}%;--z:${3+Math.random()*5}px;--t:${7+Math.random()*9}s;--dl:-${Math.random()*14}s;--dx:${(Math.random()-.5)*80}px"></i>`).join('')});
+
+function sfx(){}
+
+/* ========= 館員預覽：網址加 #preview ========= */
+if(preview){document.getElementById('pv').hidden=false;const r=document.getElementById('pvr');r.oninput=()=>{off=+r.value;all()};
+  document.getElementById('pvx').onclick=()=>{S={opened:[],found:[],mode:'date',name9:'',bag:{}};save();all()}}
+addEventListener('resize',()=>{document.getElementById('swipe').textContent=innerWidth<760?'地圖可以左右滑動。':''});
+all();
+}
+</script>
+</body>
+</html>
