@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>聖誕老公公回不了家｜政大圖書館寒假任務</title>
-<meta name="claude:search" content="政大圖書館的寒假互動遊戲：聖誕老公公送完禮物降落在政大，八隻馴鹿走散了。12 個手繪數字盲盒從 12/25 開到 1/23，用圖書館資料庫的 AI 功能幫每隻馴鹿找一樣紀念品；其他日子是自動更新的聖誕老公公日記。牛皮紙和色鉛筆的手繪風，有飄雪和會晃的盲盒，像聖誕倒數月曆。">
+<meta name="claude:search" content="政大圖書館的寒假互動遊戲：聖誕老公公送完禮物降落在政大，八隻馴鹿走散了。12 個手繪數字盲盒從 12/24 開到 1/23，用圖書館資料庫的 AI 功能幫每隻馴鹿找一樣紀念品；其他日子是自動更新的聖誕老公公日記。牛皮紙和色鉛筆的手繪風，有飄雪和會晃的盲盒，像聖誕倒數月曆。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -74,7 +74,7 @@ dialog[open]{animation:dlg .35s cubic-bezier(.3,1.4,.5,1)}
 <header class="hero"><div class="snowf" data-n="26"></div>
   <div class="wrap">
     <div>
-      <div class="k hw">政大圖書館・12/25 到 1/23 的寒假任務・1/22 尾牙前夕截止</div>
+      <div class="k hw">政大圖書館・12/24 到 1/23 的寒假任務・1/22 尾牙前夕截止</div>
       <h1>聖誕老公公<br><span>回不了家了</span></h1>
       <p>12/24 深夜，他送完最後一份禮物，雪橇降落在政大河堤，八隻馴鹿嚇得四散。他是聖誕老公公台北分會的成員，1/23 是全世界各分會的聖誕老公公都要出席的大尾牙，他得在尾牙前夕找齊馴鹿，才能準時飛回總部。他只會說 Ho ho ho，也不會用圖書館，請你幫他。</p>
       <a class="cta" href="#map">去找馴鹿 ↓</a>
@@ -307,9 +307,9 @@ const DEER=[
  {n:'Dare',say:'敢',p:'什麼都敢試，最愛跨界。',where:'指南山',db:'Scopus',x:370,y:230,acc:'star'}
 ];
 
-/* ========= 12 個盲盒（d = 距 12/25 的天數） ========= */
+/* ========= 12 個盲盒（d = 距 12/25 的天數，-1 = 12/24） ========= */
 const BOX=[
-{d:0,k:'gift',title:'聖誕老公公的第一課',story:'第一站是達賢圖書館。雪橇卡在河堤的草地上，聖誕老公公走進達賢想查「雪橇怎麼修」，才發現在外面連不上政大的電子書。<i>先學會校外連線</i>，接下來的盲盒才打得開。',text:'寒假在家也能看政大的電子書和資料庫。',btn:'看 ebook達人速成班',url:'https://www.lib.nccu.edu.tw/var/file/0/1000/img/117/ebook.html',extra:[['VPN 連線設定教學','https://net.nccu.edu.tw/nccuvpn/']],note:'在校外看電子書和資料庫，可以先照 VPN 教學設定好政大的校外連線。'},
+{d:-1,k:'gift',title:'平安夜的禮物',story:'平安夜，台北分會的聖誕老公公在政大上空送禮。他送給每個政大人的第一份禮物，是寒假在家也能用的圖書館。<i>先學會校外連線</i>，接下來的盲盒才打得開。',text:'寒假在家也能看政大的電子書和資料庫。',btn:'看 ebook達人速成班',url:'https://www.lib.nccu.edu.tw/var/file/0/1000/img/117/ebook.html',extra:[['VPN 連線設定教學','https://net.nccu.edu.tw/nccuvpn/']],note:'在校外看電子書和資料庫，可以先照 VPN 教學設定好政大的校外連線。'},
 {d:3,k:'quest',deer:'Daar',title:'Daar 想帶一本書回家',story:'Daar 每天跟著校巴上山下山，政大的每條路牠都記得。牠說總部的冬天很長，想帶一本書回去看。你可以幫牠挑一本嗎？',learn:['先看 3-1：把想找的東西拆成關鍵字',DR+'#ch3-1'],db:['Primo 整合查詢',PRIMO],dbnote:'',ask:'在整合查詢網頁的左上角找到「研究助理」，用提問的方式找圖書館的實體和線上資源，例如：「有沒有和聖誕節有關的小說？」再點研究助理回答裡的「檢視相關結果」，找到更多資料，挑一本你也想讀的書。',tip:'研究助理要先用政大帳號登入。它的 AI 摘要內容可能有誤，只是幫你找到更多資源，不一定是最好的資源，挑書時還是看看書本身的介紹。',bring:{q:'你幫 Daar 挑了哪一本書？',ph:'書名'}},
 {d:6,k:'gift',title:'跨年夜：五本書的願望',story:'跨年夜，聖誕老公公想挑五本外文書帶回總部，當作給大家的新年禮物。剛好有一個電子書閱讀節，挑五本書就能參加。',text:'IGP 電子書閱讀節：有 3,958 本國際出版社電子書可以免費讀。在試用專區挑 5 本不同的書，複製書目資訊、送出表單就算參加。TAEBDC 成員館師生都能參加。',btn:'看 IGP 電子書閱讀節',url:'https://www.igroup.com.tw/igp-reading-festival-2026/',extra:[['看更多試用資源：ebook達人速成班','https://www.lib.nccu.edu.tw/var/file/0/1000/img/117/ebook.html']],extraNote:'打開 ebook達人速成班後，點上方的第三個分頁「3 常用電子書平台一覽與聯盟試用」，就能看到其他正在開放試用的電子書平台。',due:'2027-01-31',dueTxt:'1/31 23:59 截止',note:'試用專區只能在校園網路開啟，在家要先設定校外連線。'},
 {d:8,k:'quest',deer:'Deer',title:'Deer 的好奇心',story:'Deer 在達賢圖書館找到一個靠窗的好位子，腦袋裡全是關於人的問題：人為什麼喜歡送禮物？收到不喜歡的禮物，為什麼還是會說謝謝？聽說 Web of Science 多了好幾個 AI 功能，牠想試試看。',learn:['先看 3-4：從一篇文獻找到更多文獻',DR+'#ch3-4'],db:['Web of Science','https://nccu.primo.exlibrisgroup.com/permalink/886NCCU_INST/id7pcp/alma991021156396705721'],dbnote:'',ask:'在 Web of Science 查一個主題，例如 gift giving，跟著 Deer 體驗三個 AI 功能：<ol style="margin:8px 0 0;padding-left:1.3em"><li><b>AI Overview</b>：查詢框下方會列出 AI 推薦的相關關鍵字。點開 AI Overview，它會把查詢結果做初步整理，指出這個主題的研究重點、重點期刊、主要研究機構和贊助機構。</li><li><b>關鍵字和語意檢索一起用</b>：結果排序可以選擇同時使用傳統關鍵字和 AI 語意檢索。語意檢索找到的文章，標題旁有一個小按鈕，點開就知道為什麼會找到這篇。</li><li><b>和文章對話</b>：看到「ProQuest Full Text on Web of Science」，可以用 DeepR 閱讀器跟文章做 AI 對話；點「View Full Text on ProQuest」，則是回到 ProQuest，用它的 AI 助理和文章對話。</li></ol>',tip:'AI Overview 只是初步整理，不能取代讀完整的原文。用中文查詢，會得到中文的摘要。政大訂購的是 Web of Science 的 SSCI（社會科學引文索引）。',bring:{q:'AI Overview 說這個主題的重點期刊或研究機構有哪些？你挑了哪一篇論文？',ph:'一個重點期刊或機構＋一篇論文標題'}},
@@ -324,8 +324,9 @@ const BOX=[
 {d:37,k:'bonus',title:'番外篇：雲上的相遇',story:'吃完總部的大尾牙，台北分會的聖誕老公公在飛回台北的路上寫信來了。<br><br>「今天在雲上，我遇到一位正要回天庭的老先生。他說今天是臘月廿四送神日，他是灶神，要去報告人間這一年的事。我們都抱著一大疊報告，聊了一路。<br><br>他問我：『你的報告寫什麼？』我說：『今年我在政大學到一件事：只要會問，圖書館裡什麼都找得到。』他看了看我塞滿的行李箱，笑著說：『看得出來。』<br><br>政大的大家，謝謝你們。明年聖誕節，台北分會見。』'}
 ];
 /* ========= 30 天日記（每天自動多一頁） ========= */
+const DI0=['平安夜','今晚是平安夜，我要在政大上空送最後一輪禮物。送給每個政大人的第一份，是寒假在家也能用的圖書館，就放在第 1 個盲盒裡。送完這輪，就要飛回總部準備 1/23 的大尾牙了。明天見！'];
 const DI=[
-['雪橇掉下來了','送完最後一份禮物，雪橇在政大上空晃了一下，就降落在河堤邊。八隻馴鹿嚇得四散。1/23 是總部的大尾牙，各分會都要到，我得在那之前找齊牠們。口袋裡還有一顆總部發的時光雪球，說是搖一搖日子就會快轉，但非必要不要用。今天的盲盒是我的第一課。',{ev:'udn'}],
+['雪橇掉下來了','昨晚送完最後一份禮物，雪橇在政大上空晃了一下，就降落在河堤邊。八隻馴鹿嚇得四散。1/23 是總部的大尾牙，各分會都要到，我得在那之前找齊牠們。口袋裡還有一顆總部發的時光雪球，說是搖一搖日子就會快轉，但非必要不要用。還好昨晚的第一份禮物，大家都收到了。',{ev:'udn'}],
 ['找到 Dear 了','早上下著小雨，我沿著風雨走廊往上走，看到一隻圍著紅圍巾的馴鹿縮在走廊裡看雨。「Dear！」牠是第一隻回來的。這條走廊有屋頂，下雨天也能從山下一路走到半山腰。',{found:'Dear'}],
 ['Dear 想跟你說','聖誕節剛過，學期也結束了。今天不用做任何事，好好睡一覺。',{warm:1,yt:1}],
 ['寒假第一天','Daar 說總部的冬天很長，想帶一本書回去。今天的盲盒在等你。',{ev:'udn'}],
@@ -429,7 +430,7 @@ function drawWall(){
     const inner=b.deer?`<svg class="in" viewBox="-56 -62 112 116">${deerSVG(DEER.find(x=>x.n===b.deer).acc,true)}</svg>`:b.k==='fin'?`<svg class="in" viewBox="-80 -86 160 170">${santaSVG()}</svg>`:`<svg class="in" viewBox="-44 -50 88 86">${giftSVG(h)}</svg>`;
     return`<button class="bx ${SIZE[k]}${lk?' lock':op?' open':' ready'}${dn?' done':''}${bonus?' bonus':''}" data-k="${k}" style="--r:${(k%2?3:-4)}deg" aria-label="第 ${k+1} 個盲盒，${lab}">${boxArt(h,op)}${op?inner:`<span class="num">${bonus?'番外':k+1}</span>`}<span class="lab">${lab}</span></button>`}).join('');
   document.getElementById('mDate').setAttribute('aria-pressed',S.mode==='date');document.getElementById('mAll').setAttribute('aria-pressed',S.mode==='all');
-  document.getElementById('modeTxt').textContent=S.mode==='all'?'時光雪球搖過了，日子快轉到尾牙，盲盒全部打開。想恢復一天一天過，就按左邊。':(t<0?'12/25 開第一個盒子。':'還沒到日期的盒子會鎖著。等不及的話，可以搖一搖聖誕老公公的時光雪球。');
+  document.getElementById('modeTxt').textContent=S.mode==='all'?'時光雪球搖過了，日子快轉到尾牙，盲盒全部打開。想恢復一天一天過，就按左邊。':(t<-1?'12/24 平安夜開第一個盒子。':'還沒到日期的盒子會鎖著。等不及的話，可以搖一搖聖誕老公公的時光雪球。');
 }
 document.getElementById('wall').addEventListener('click',e=>{const b=e.target.closest('.bx');if(!b)return;const k=+b.dataset.k;if(!can(BOX[k].d)){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');sfx('lock');return}b.classList.add('pop');sfx('open');setTimeout(()=>open(k),380)});
 
@@ -437,10 +438,10 @@ document.getElementById('wall').addEventListener('click',e=>{const b=e.target.cl
 let showAll=false;
 function drawDiary(){
   const t=ti(),last=S.mode==='all'?29:Math.min(29,t);const nb=document.getElementById('nb');
-  if(last<0){nb.innerHTML='<div class="en"><p class="warm" style="font-family:Iansui,sans-serif;font-size:21px">日記從 12/25 開始寫。聖誕節見！</p></div>';return}
-  const ids=[];for(let i=last;i>=0;i--)ids.push(i);
+  if(last<-1){nb.innerHTML='<div class="en"><p class="warm" style="font-family:Iansui,sans-serif;font-size:21px">日記從 12/24 平安夜開始寫，平安夜見！</p></div>';return}
+  const ids=[];for(let i=last;i>=-1;i--)ids.push(i);
   const shown=showAll?ids:ids.slice(0,1);
-  nb.innerHTML=shown.map(i=>{const [h,p,o={}]=DI[i],d=day(i),bx=BOX.find(b=>b.d===i);
+  nb.innerHTML=shown.map(i=>{const [h,p,o={}]=i<0?DI0:DI[i],d=day(i),bx=BOX.find(b=>b.d===i);
     return`<div class="en"><div class="d">${md(d)}<small>星期${WD[d.getDay()]}</small></div><h3>${h}</h3><p class="${o.warm?'warm':''}">${p}</p>${o.found?`<span class="tagbox">${o.found} 回到雪橇旁了</span>`:''}${o.link?`<a class="mini" href="${o.link[1]}" target="_blank" rel="noopener">${o.link[0]} ↗</a>${o.vpn?'<span class="tagbox" style="margin-left:8px">校外要先連 VPN 才看得到</span>':''}${o.giloo?`<br><span class="tagbox">第一次看要先用政大信箱驗證</span> <a class="mini" href="${PICK.gedu}" target="_blank" rel="noopener">Giloo 校園方案驗證 ↗</a>`:''}${o.link&&o.link[1]===PICK.udn?'<span class="tagbox" style="margin-left:8px">校外先登入校外連線</span>':''}${o.sample?' <span class="sample">連結待補</span>':''}`:''}${o.ev?`<div style="margin-top:8px">${evMini(o.ev)}</div>`:''}${o.yt?`<br><a class="mini" href="${YT}" target="_blank" rel="noopener">週日短片時間：挑一支政大圖書館的 AI 短影片 ↗</a>`:''}${bx?`<br><a class="mini" href="#boxes" data-open="${BOX.indexOf(bx)}">打開第 ${BOX.indexOf(bx)+1} 個盲盒 →</a>`:''}</div>`}).join('')+
   (ids.length>1?`<button class="more" id="more">${showAll?'收起來':`翻前面的 ${ids.length-1} 頁`}</button>`:'')+(last<29?`<p class="future">明天會多一頁。</p>`:'');
 }
@@ -455,7 +456,7 @@ function drawMap(){
   document.getElementById('deers').innerHTML=DEER.map(d=>{const f=F.includes(d.n);return`<g class="dp" transform="translate(${d.x} ${d.y}) scale(.62)" data-deer="${d.n}" tabindex="0" role="button" aria-label="${d.n}${f?'，已找回':'，還沒找到'}" filter="url(#pen)"><g class="${f?'bob':''}" style="animation-delay:-${(d.x%7)/2}s">${deerSVG(d.acc,f)}</g><text y="78" text-anchor="middle" font-size="30" font-family="Iansui" fill="${f?'#b9454c':'#7a6656'}" paint-order="stroke" stroke="#ecdcc2" stroke-width="7">${d.n}</text></g>`}).join('');
   const prog=flown?1:Math.max(0,Math.min(29,S.mode==='all'?29:t))/29*.92,p=route.getPointAtLength(RL*prog);
   const s=document.getElementById('santa');s.setAttribute('transform',`translate(${p.x.toFixed(1)} ${(p.y-30).toFixed(1)}) scale(.5)`);s.innerHTML=`<g class="bob">${santaSVG()}</g>`;
-  const left=21-t;document.getElementById('cd').textContent=t<0?'12/25 出發':left>0?`距離尾牙前夕還有 ${left} 天`:left===0?'今天就是尾牙前夕！':'尾牙到了';
+  const left=21-t;document.getElementById('cd').textContent=t<-1?'12/24 平安夜出發':left>0?`距離尾牙前夕還有 ${left} 天`:left===0?'今天就是尾牙前夕！':'尾牙到了';
   document.getElementById('nFound').textContent=F.length;document.getElementById('nOpen').textContent=S.opened.filter(x=>x!=='b37').length;
   document.getElementById('swipe').textContent=innerWidth<760?'地圖可以左右滑動。':'';
 }
